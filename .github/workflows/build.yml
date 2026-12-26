@@ -20,9 +20,10 @@ jobs:
           keytool -genkeypair -keystore "$RUNNER_TEMP/test.jks" -storepass test-only -keypass test-only -alias test -keyalg RSA -keysize 2048 -validity 365 -dname "CN=Tuppen test"
       - name: Build
         run: |
-          gradle --version | head -5
-          gradle wrapper --gradle-version 8.14.3 -q
-          ./gradlew --no-daemon -q lintRelease assembleTrial bundleRelease
+          mkdir "$RUNNER_TEMP/w" && (cd "$RUNNER_TEMP/w" && touch settings.gradle && gradle wrapper --gradle-version 8.14.3 -q)
+          cp -r "$RUNNER_TEMP"/w/gradlew "$RUNNER_TEMP"/w/gradle .
+          for v in 2.8.0 2.7.4 2.6.2; do ./gradlew -q -Phelper=$v checkTrialAarMetadata && echo "HELPER $v" && break; done
+          ./gradlew -q -Phelper=$v lintRelease assembleTrial bundleRelease
       - name: What came out
         run: |
           B=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)

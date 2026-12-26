@@ -19,4 +19,4 @@ android {
   lint { abortOnError true; checkReleaseBuilds true }
   bundle { language { enableSplit = false } }
 }
-dependencies { implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.6.2' }
+dependencies { implementation "com.google.androidbrowserhelper:androidbrowserhelper:${project.findProperty('helper') ?: '2.8.0'}" }
