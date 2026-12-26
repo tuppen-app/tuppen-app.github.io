@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Programs come from our own site only, never from anybody else's: this is also where the camera is. -->
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' 'unsafe-eval'; object-src 'none'; base-uri 'self'">
+<title>Tuppen</title>
+<meta name="description" content="Tuppen is the app of the band SP and the State Institute for Head Boxes. Look after a chrome rooster, catch the boxes, find the rooster, take the quizzes, read the news. Free. Wear your box.">
+<meta name="theme-color" content="#0d0424">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Tuppen">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tuppen-app.github.io/app/">
+<meta property="og:title" content="Tuppen: the app from SP">
+<meta property="og:description" content="A new puzzle, a new page and one chrome rooster, every day. Free, from the State Institute for Head Boxes. Bär din låda.">
+<meta property="og:image" content="https://tuppen-app.github.io/app/icons/icon-512.png">
+<meta property="og:image:alt" content="A chrome rooster with a hot pink comb">
+<meta name="twitter:card" content="summary">
+<script>
+/* If one of our own files is lost on the way, it is asked for again, and the page starts over when it has come. Not if somebody has already begun. (The same lines stand in both pages.) */
+(function(){var lost=[],begun=0,n=0;try{n=+sessionStorage.spAgain||0}catch(e){n=9}
+addEventListener('error',function(e){var s=e.target;if(s&&s.tagName==='SCRIPT'&&/\?v=/.test(s.src))lost.push(s.src)},true);
+['pointerdown','keydown'].forEach(function(t){addEventListener(t,function(){begun=1},true)});
+function again(){if(!lost.length||begun||n>1||!window.fetch)return;Promise.all(lost.map(function(u){return fetch(u,{cache:'reload'}).then(function(r){if(!r.ok)throw 0})})).then(function(){if(begun)return;sessionStorage.spAgain=n+1;location.reload()}).catch(function(){})}
+addEventListener('load',function(){[700,3500,9000].forEach(function(t){setTimeout(again,t)})});addEventListener('online',again)})();
+</script>
+<script src="../guard.js?v=3"></script>
+<!-- The scripts at the end of the page, fetched all at once. Without these lines the security line above makes them come one by one. Same files and numbers as below: words-test.js checks. -->
+<link rel="preload" href="../sound.js?v=11" as="script">
+<link rel="preload" href="../days.js?v=1" as="script">
+<link rel="preload" href="../share.js?v=2" as="script">
+<link rel="preload" href="../loyalty.js?v=9" as="script">
+<link rel="preload" href="../pet.js?v=16" as="script">
+<link rel="preload" href="../scores.js?v=5" as="script">
+<link rel="preload" href="../round.js?v=6" as="script">
+<link rel="preload" href="../almanac.js?v=3" as="script">
+<link rel="preload" href="../radio.js?v=4" as="script">
+<link rel="preload" href="../volunteers.js?v=9" as="script">
+<link rel="preload" href="band.js?v=3" as="script">
+<link rel="preload" href="games.js?v=7" as="script">
+<link rel="preload" href="../fonts/montserrat-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/jost-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../fonts/fonts.css?v=1">
+<style>
+:root{color-scheme:dark;--bg:#0d0424;--bg2:#170838;--bg3:#22104a;--ink:#f3eefe;--soft:#c9bfe6;--pink:#ff2d9c;--cyan:#22e1ff;--sun:#ffd23f;--line:#3a2470;--good:#6dffb0;--bad:#ff6a6a;--tabh:64px}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{height:100%}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:17px/1.5 Jost,system-ui,sans-serif;overflow-x:hidden;overscroll-behavior-y:none}
+img{max-width:100%;display:block}
+a{color:var(--cyan)}
+h1,h2,h3{font-family:Montserrat,Impact,sans-serif;font-style:italic;font-weight:900;line-height:1.08;margin:0 0 .4em}
+h2{font-size:clamp(26px,7vw,36px)}
+h3{font-size:20px;font-weight:800}
+p{margin:0 0 .8em}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+[hidden]{display:none!important}
+.small{font-size:14px;color:var(--soft)}
+
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 8px) 14px 8px;background:rgb(13 4 36/.97);border-bottom:2px solid var(--pink)}
+header h1{margin:0;line-height:0;flex:0 1 auto;min-width:0}
+header .logo{height:26px;width:auto;max-width:100%;object-fit:contain;object-position:left center}
+.lang{margin-left:auto;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:4px 12px;border-radius:999px;background:transparent;border:1px solid var(--cyan);font:italic 800 13px Montserrat,sans-serif;cursor:pointer}
+.lang i{width:18px;height:12px;border-radius:2px;background:linear-gradient(90deg,transparent 5px,#ffd23f 5px 8px,transparent 8px),linear-gradient(transparent 4.5px,#ffd23f 4.5px 7.5px,transparent 7.5px),#1f5fbf}
+.lang.en i{background:linear-gradient(135deg,#c8102e 0 45%,#fff 45% 55%,#012169 55%)}
+/* Up to 480px wide the header is the short one, so it never pushes the page wider than the phone (a wider page cut off the bottom of the games). */
+@media(max-width:480px){.lang i{display:none}.lang{padding:4px 10px}header .logo{height:24px}header{gap:8px}header .snd .sndt{display:none}}
+.count{display:flex;align-items:center;gap:6px;background:var(--bg3);border:1px solid var(--line);border-radius:999px;padding:4px 12px 4px 6px;font-weight:700;font-size:15px;cursor:pointer;min-height:40px}
+.count img{width:28px;height:28px}
+.lang,.count,header .snd{flex:none}
+@media(max-width:385px){header{gap:6px;padding-inline:12px}header .logo{height:21px}.lang{padding:4px 9px}.count{padding:4px 9px 4px 4px;font-size:14px}.count img{width:23px;height:23px}}
+@media(max-width:350px){header{gap:5px;padding-inline:10px}header .logo{height:18px}}
+
+main{max-width:560px;margin:0 auto;padding:18px 16px calc(var(--tabh) + var(--radio,0px) + env(safe-area-inset-bottom) + 28px);position:relative}
+/* Whatever is scrolled to or reached with the keyboard stops clear of the bars at the top and bottom. */
+html{scroll-padding:calc(env(safe-area-inset-top,0px) + 70px) 0 calc(var(--tabh) + var(--radio,0px) + env(safe-area-inset-bottom,0px) + 14px)}
+#almanac{margin-bottom:26px}
+#pet{margin-bottom:14px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.screen{display:none;position:relative}
+.screen.on{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px;position:relative}
+.kick{font:italic 800 13px Montserrat,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#ff5cb2;margin:0 0 6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:999px;font:italic 800 16px Montserrat,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;background:linear-gradient(180deg,#dc1482,#c40f6c);color:#fff;border-color:var(--pink);box-shadow:0 4px 0 #8a0f52}
+.btn:active{translate:0 2px;box-shadow:0 2px 0 #8a0f52}
+.btn.gh{background:transparent;color:var(--ink);border-color:var(--cyan);box-shadow:none}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.rtitle{margin:2px 0 10px}
+.rtitle .rt{position:relative;display:inline-block;padding-bottom:30px}
+.rtitle .rtx{background:linear-gradient(180deg,#fff 0%,#e3e6f0 36%,#8d95ac 52%,#f6f7fb 68%,#aab2c6 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #ff2d9c) drop-shadow(0 5px 10px #0009);padding-right:.08em}
+.rtitle .rt::after{content:"";position:absolute;left:0;right:0;bottom:3px;height:3px;border-radius:2px;background:repeating-linear-gradient(90deg,#ffd23f 0 8px,transparent 8px 15px);opacity:.7}
+.rtitle .strut{position:absolute;bottom:2px;left:0;right:30px;height:30px;pointer-events:none;animation:strut 9s linear infinite}
+/* The rooster stands at the far end of a rail that comes in from the left, so nothing ever sticks out to the right and makes the page wider than the phone. */
+.rtitle .strut img{position:absolute;left:100%;width:30px;height:30px;max-width:none;object-fit:contain;animation:turn 9s linear infinite,bob .32s ease-in-out infinite alternate}
+@keyframes strut{0%{transform:translateX(-100%)}47%,50%{transform:none}97%,100%{transform:translateX(-100%)}}
+@keyframes turn{0%,47%{transform:none}50%,97%{transform:scaleX(-1)}100%{transform:none}}
+@keyframes bob{from{translate:0 0}to{translate:0 -3px}}
+/* Catch the boxes title: Tuppen walks the rail, catches three boxes and steps out from under a piano. Which box? title: three boxes swap places and Tuppen peeks out of his. */
+.rtitle .rtx{position:relative;z-index:1}
+.ctitle .rt{padding-top:14px;min-width:min(240px,100%)}
+/* .fall is a rail as tall as the title, .tup and .bx are rails as wide: a percentage of the rail is a place on it, so the graphics chip can do all the moving. */
+.ctitle .fall{position:absolute;top:0;bottom:0;width:0;opacity:0;pointer-events:none;animation:6s linear infinite}
+.ctitle .fall::before{content:"";position:absolute;top:0;left:-7px;width:14px;height:12px;border-radius:2px;background:linear-gradient(135deg,#8d8fa6,#f4f5fb 30%,#b7b9c9 50%,#fff 62%,#9a9cb3);animation:6s linear infinite}
+.ctitle .fall.p::before{left:-10px;width:20px;height:14px;box-sizing:border-box;background:linear-gradient(#141018 0 52%,#f6f2e8 52%);border:2px solid #ff2d9c;border-radius:3px}
+.ctitle .f1{left:8%;animation-name:fa1}.ctitle .f2{left:62%;animation-name:fa2}.ctitle .f3{left:30%;animation-name:fa3}.ctitle .p{left:62%;animation-name:fap}
+.ctitle .f1::before{animation-name:fb1}.ctitle .f2::before{animation-name:fb2}.ctitle .f3::before{animation-name:fb3}.ctitle .p::before{animation-name:fbp}
+.ctitle .tup{position:absolute;bottom:2px;left:0;right:0;height:30px;pointer-events:none;transform:translateX(-92%);animation:ctup 6s ease-in-out infinite}
+.ctitle .tup img{position:absolute;left:calc(100% - 15px);width:30px;height:30px;max-width:none;object-fit:contain;animation:cflip 6s linear infinite,bob .32s ease-in-out infinite alternate}
+@keyframes ctup{0%,16%{transform:translateX(-92%)}25%,44%{transform:translateX(-38%)}54%,80%{transform:translateX(-70%)}92%,100%{transform:translateX(-92%)}}
+@keyframes cflip{0%,15.5%{transform:scaleX(-1)}16%,45.5%{transform:scaleX(1)}46%,100%{transform:scaleX(-1)}}
+@keyframes fa1{0%{transform:translateY(-4px);opacity:1;animation-timing-function:cubic-bezier(.5,.1,.9,.6)}12%{transform:translateY(calc(100% - 46px));opacity:1}14%,100%{transform:translateY(calc(100% - 46px));opacity:0}}
+@keyframes fa2{0%,26%{transform:translateY(-4px);opacity:0}27%{transform:translateY(-4px);opacity:1;animation-timing-function:cubic-bezier(.5,.1,.9,.6)}38%{transform:translateY(calc(100% - 46px));opacity:1}40%,100%{transform:translateY(calc(100% - 46px));opacity:0}}
+@keyframes fa3{0%,62%{transform:translateY(-4px);opacity:0}63%{transform:translateY(-4px);opacity:1;animation-timing-function:cubic-bezier(.5,.1,.9,.6)}76%{transform:translateY(calc(100% - 46px));opacity:1}78%,100%{transform:translateY(calc(100% - 46px));opacity:0}}
+@keyframes fap{0%,52%{transform:translateY(-6px);opacity:0}53%{transform:translateY(-6px);opacity:1;animation-timing-function:cubic-bezier(.5,.1,.9,.6)}67%{transform:translateY(calc(100% - 18px))}69%{transform:translateY(calc(100% - 22px))}71%,72%{transform:translateY(calc(100% - 18px));opacity:1}76%,100%{transform:translateY(calc(100% - 18px));opacity:0}}
+@keyframes fb1{0%{transform:rotate(-10deg)}12%{transform:rotate(8deg)}14%,100%{transform:scale(.2)}}
+@keyframes fb2{0%,27%{transform:rotate(10deg)}38%{transform:rotate(-6deg)}40%,100%{transform:scale(.2)}}
+@keyframes fb3{0%,63%{transform:rotate(-8deg)}76%{transform:rotate(6deg)}78%,100%{transform:scale(.2)}}
+@keyframes fbp{0%,53%{transform:rotate(-8deg)}67%{transform:rotate(14deg)}69%{transform:rotate(-6deg)}76%,100%{transform:rotate(0)}}
+.stitle .rt{padding-bottom:38px;min-width:min(190px,100%)}.stitle .rt::after{background:radial-gradient(closest-side,#ff2d9c66,transparent);height:8px;bottom:0;opacity:1}
+.stitle .bx{position:absolute;bottom:4px;left:0;right:0;height:22px;pointer-events:none}
+.stitle .bx::before{content:"";position:absolute;left:calc(100% - 13px);width:26px;height:22px;border-radius:3px;background:linear-gradient(135deg,#8d8fa6,#f4f5fb 26%,#b7b9c9 46%,#fff 58%,#9a9cb3 80%,#e8e9f2);box-shadow:0 3px 0 #ff2d9c55}
+.stitle .tpk{position:absolute;width:24px;height:24px;margin-left:-12px;left:50%;bottom:10px;object-fit:contain;opacity:0;animation:tpk 6s ease-in-out infinite}
+.stitle .ba{transform:translateX(-50%);animation:bxa 6s ease-in-out infinite}.stitle .bb{transform:translateX(-85%);animation:bxb 6s ease-in-out infinite}.stitle .bc{transform:translateX(-15%);animation:bxc 6s ease-in-out infinite}
+@keyframes tpk{0%{opacity:0;translate:0 8px}2%{opacity:1;translate:0 8px}5%,9%{opacity:1;translate:0 -6px}12%{opacity:1;translate:0 8px}13%,81%{opacity:0;translate:0 8px}82%{opacity:1;translate:0 8px}86%,90%{opacity:1;translate:0 -6px}94%{opacity:1;translate:0 8px}95%,100%{opacity:0;translate:0 8px}}
+@keyframes bxa{0%,16%{transform:translateX(-50%);translate:0 0}22%{translate:0 -9px}28%,48%{transform:translateX(-85%);translate:0 0}54%{translate:0 -9px}60%,64%{transform:translateX(-15%);translate:0 0}70%{translate:0 -9px}76%,100%{transform:translateX(-50%);translate:0 0}}
+@keyframes bxb{0%,16%{transform:translateX(-85%);translate:0 0}22%{translate:0 3px}28%,32%{transform:translateX(-50%);translate:0 0}38%{translate:0 -9px}44%,48%{transform:translateX(-15%);translate:0 0}54%{translate:0 3px}60%,100%{transform:translateX(-85%);translate:0 0}}
+@keyframes bxc{0%,32%{transform:translateX(-15%);translate:0 0}38%{translate:0 3px}44%,64%{transform:translateX(-50%);translate:0 0}70%{translate:0 3px}76%,100%{transform:translateX(-15%);translate:0 0}}
+@media(prefers-reduced-motion:reduce){.ctitle .fall{display:none}.stitle .tpk{opacity:1;translate:0 -6px}}
+/* Nothing moves where nobody is looking: what is off the screen, or behind a game, gets .still from the script below. */
+.still,.still *,.still::before,.still::after,.still *::before,.still *::after{animation-play-state:paused!important}
+.today{text-align:center;border:2px solid var(--sun);background:radial-gradient(120% 90% at 50% 0%,#3a1a6e,var(--bg2) 70%);box-shadow:0 0 26px #ffd23f33}
+.today .kick{color:var(--sun)}
+.today .rtitle{font-size:clamp(28px,8vw,40px)}
+.today #tline{color:var(--soft);margin:0 auto 14px;max-width:34ch}
+.today.done{border-color:var(--good);box-shadow:0 0 22px #6dffb033}
+.lbrow{margin-top:10px}
+#round{margin-top:12px}
+
+/* Home */
+/* Each part has its room from the start, so that nothing jumps when the parts arrive. The calendar is there as a blank sheet. */
+#almanac:empty{height:408px;margin:8px 0 24px;border-radius:14px;opacity:.16;background:linear-gradient(#c9ccd8 0 24px,#fbf1dc 24px)}
+#bandtalk:empty{min-height:620px}#pet:empty{min-height:880px}#bandfiles:empty{min-height:860px}#vols:empty{min-height:370px}#radio:empty{min-height:120px}
+.quick{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:-4px 0 16px}
+.quick button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px 0;border:0;background:none;cursor:pointer;font-size:13px;font-weight:500;color:var(--soft)}
+.quick i{position:relative;display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:radial-gradient(circle at 50% 30%,#3a1f80,var(--bg2) 75%);border:2px solid var(--line);transition:transform .12s}
+.quick button:active i{transform:scale(.92)}.quick button:hover i{border-color:var(--cyan)}
+.quick svg{width:38px;height:38px}.quick img{object-fit:contain}
+.quick .dot{position:absolute;right:0;top:0;width:14px;height:14px;border-radius:50%;background:var(--pink);border:3px solid var(--bg)}.quick .dot[hidden]{display:none}
+@media(max-width:360px){.quick i{width:52px;height:52px}.quick svg{width:32px;height:32px}.quick img{width:34px;height:34px}.quick button{font-size:12px}}
+.advice{background:linear-gradient(135deg,#2a0b5e,#170838 60%);border-color:var(--pink)}
+.rules{margin:0 0 14px;padding:0;list-style:none;counter-reset:r;display:grid;gap:7px;font-size:16px;line-height:1.35}
+.rules li{counter-increment:r;display:grid;grid-template-columns:26px minmax(0,1fr)}
+.rules li::before{content:counter(r) ".";font:italic 900 17px/1.3 Montserrat,sans-serif;color:var(--sun)}
+.home h2.sec{font-size:22px;margin:24px 0 10px}
+.vote{background:linear-gradient(135deg,#3a1500,#170838 65%);border-color:#ffd23f}
+.vote .kick{color:#ffd23f}
+.trans textarea{display:block;width:100%;min-height:84px;margin:6px 0 10px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px/1.4 Jost,system-ui,sans-serif;resize:vertical}
+.trans textarea:focus{outline:2px solid var(--cyan);outline-offset:1px}
+.trans .dirs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.trans .dir{min-height:44px;padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--soft);font:700 14px Jost,system-ui,sans-serif;cursor:pointer}
+.trans .dir[aria-pressed="true"]{border-color:var(--cyan);color:var(--ink);background:var(--bg3)}
+.trans .fine{margin:12px 0 0}
+.vote h3{margin:0 0 6px}
+.vote .links{margin:12px 0 10px}
+.vote .lnk{background:rgb(13 4 36/.55);padding:12px 14px}
+.vote .lnk b{font-size:16px}
+.vote .lnk em{margin-left:auto;flex:none;font:italic 800 14px Montserrat,sans-serif;color:#fff;background:#c40f6c;border-radius:999px;padding:6px 12px}
+#vote[hidden],#wvote[hidden]{display:none}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.tile{display:flex;flex-direction:column;gap:6px;text-align:left;padding:16px;border-radius:18px;background:var(--bg2);border:1px solid var(--line);cursor:pointer;min-height:120px}
+.tile b{font:italic 800 18px/1.1 Montserrat,sans-serif;color:var(--cyan)}
+.tile span{font-size:14px;color:var(--soft)}
+.tile .ico{width:40px;height:40px}
+.tile.wide{grid-column:1/-1;flex-direction:row;align-items:center;gap:16px;min-height:112px;padding:12px 16px}
+.tile.wide .duo2{flex:none;display:flex;align-items:flex-end;gap:2px;height:88px}.tile.wide .duo2 img{width:auto;height:88px}.tile.wide .duo2 img:nth-child(2){height:34px}.tile.wide .duo2 img:nth-child(3){height:72px}
+.tile.wide b{display:block;margin-bottom:4px}
+.tile:hover,.tile:focus-visible{border-color:var(--cyan)}
+#install[hidden]{display:none}
+#install.glow,#volcard.glow{border-color:var(--pink);box-shadow:0 0 0 2px var(--pink),0 0 30px #ff2d9c88}
+
+/* Hidden roosters */
+.roo{position:absolute;z-index:4;width:30px;height:30px;padding:0;border:0;background:none;cursor:pointer;opacity:.8}
+.roo img{width:100%;height:100%}
+.roo.got{opacity:.3;filter:grayscale(1)}
+
+/* Tabs */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;justify-content:center;background:rgb(13 4 36/.98);border-top:2px solid var(--pink);padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs .in{display:flex;width:100%;max-width:560px}
+nav.tabs button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:var(--tabh);border:0;background:none;cursor:pointer;color:var(--soft);font-size:12px;font-weight:500}
+nav.tabs svg{width:26px;height:26px}
+nav.tabs button{position:relative}
+nav.tabs .dot{position:absolute;top:9px;left:calc(50% + 9px);width:11px;height:11px;border-radius:50%;background:var(--pink);border:2px solid var(--bg)}
+nav.tabs button[aria-current=page]{color:var(--cyan)}
+nav.tabs button[aria-current=page] svg{filter:drop-shadow(0 0 6px rgb(34 225 255/.6))}
+
+/* Games overlay */
+#game{position:fixed;inset:0;z-index:40;background:var(--bg);display:none;flex-direction:column;padding-bottom:env(safe-area-inset-bottom,0px)}
+#game.on{display:flex}
+#game .bar{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 8px) 12px 8px;border-bottom:2px solid var(--pink)}
+#game .bar h2{margin:0;font-size:18px}
+#game .bar .x{margin-left:auto;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg3);font-size:22px;cursor:pointer}
+#game .hud{display:flex;gap:14px;padding:8px 14px;font-weight:700;color:var(--soft);font-size:15px}
+#game .hud b{color:var(--ink)}
+#gbody{flex:1;position:relative;overflow:hidden}
+canvas#cv{position:absolute;inset:0;width:100%;max-width:760px;margin:0 auto;height:100%;touch-action:none;display:block}
+.over{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;background:rgb(13 4 36/.82);z-index:5}
+.over[hidden]{display:none}
+.over{overflow:auto}
+.over .card{max-width:380px;width:100%;text-align:center;margin:auto}
+.over .card .btn{margin-top:6px}
+#game.on~.spl-pop{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 68px)}
+.crew{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:4px 0 8px}
+.crew button{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;min-height:84px;padding:7px 2px;border-radius:12px;border:2px solid var(--line);background:var(--bg3);cursor:pointer}
+.crew img{height:46px;width:auto;max-width:100%;object-fit:contain}.crew [data-c=b] img{height:34px}.crew b{font:italic 800 12.5px Montserrat,sans-serif}
+.crew [aria-pressed=true]{border-color:var(--sun);background:#4a2a10}
+#csay{min-height:2.6em;margin-bottom:6px}
+.over .big{font:italic 900 48px Montserrat,sans-serif;color:var(--sun);margin:4px 0}
+
+/* Which box */
+.shell{position:absolute;inset:0;overflow:hidden auto;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:14px;padding:max(11vh,76px) 16px 16px;background:radial-gradient(60% 46% at 50% 38%,#4a1c86,transparent 72%),linear-gradient(#170838,#0d0424)}
+.shell::before{content:"";position:absolute;left:0;right:0;top:0;height:46px;background:repeating-linear-gradient(90deg,#c40f6c 0 22px,#8a0f4d 22px 44px);-webkit-mask:radial-gradient(circle at 22px 24px,#000 22px,transparent 22.5px) 0 0/44px 46px repeat-x,linear-gradient(#000 0 24px,transparent 24px);mask:radial-gradient(circle at 22px 24px,#000 22px,transparent 22.5px) 0 0/44px 46px repeat-x,linear-gradient(#000 0 24px,transparent 24px)}
+.stage{position:relative;width:min(100%,420px);height:236px;flex:none}
+.stage::before{content:"";position:absolute;left:-3%;right:-3%;bottom:0;height:56px;border-radius:50%;background:radial-gradient(closest-side,#ffd23f55,#ff2d9c22 60%,transparent)}
+.sbox{position:absolute;bottom:24px;width:30%;height:158px;border:0;background:none;padding:0;cursor:pointer;will-change:transform}
+.sbox::after{content:"";position:absolute;left:4%;right:4%;bottom:-9px;height:16px;border-radius:50%;background:#0009;filter:blur(3px);z-index:-1}
+.sbox .tr{position:absolute;left:12%;right:12%;bottom:0;height:62%;display:none}
+.sbox.has .tr{display:block}
+.sbox .tr img{width:100%;height:100%;object-fit:contain;object-position:50% 100%;transform-origin:50% 100%}
+.sbox.hej .tr img{animation:hej .34s ease-in-out 3 alternate}
+@keyframes hej{to{transform:translateY(-16%) rotate(7deg)}}
+/* The same foil box as in the portrait department. */
+.sbox .lid{position:absolute;left:-1%;right:-3%;bottom:-3px;aspect-ratio:1.02;transition:transform .35s cubic-bezier(.3,1.3,.5,1);transform-origin:0 100%;background:url(img/foil.webp) center/100% 100% no-repeat}
+.sbox.up .lid{transform:translateY(-98%) rotate(-5deg)}
+.sbox:disabled{cursor:default}
+.sbox:not(:disabled):hover .lid{filter:brightness(1.12)}
+.shell .msg{min-height:3em;text-align:center;text-wrap:balance;font-weight:500;font-size:18px;max-width:30ch;margin:0;flex:none}
+.shell .row{justify-content:center;min-height:52px;flex:none}
+/* Which box? on stage: bulbs on the curtain, a spotlight, a name for each speed, foil confetti, and a row of pips that fills towards ten. */
+.shell .bulbs{position:absolute;left:0;right:0;top:30px;display:flex;justify-content:space-around;pointer-events:none;z-index:1}
+.shell .bulbs i{width:9px;height:9px;border-radius:50%;background:#ffd23f;box-shadow:0 0 8px #ffd23f,0 0 16px #ff9d2e;animation:bulb 1.6s ease-in-out infinite}
+.shell .bulbs i:nth-child(2n){animation-delay:-.8s;background:#fff3b0}
+@keyframes bulb{0%,100%{opacity:.35}50%{opacity:1}}
+.shell[data-tier="1"] .bulbs i{animation-duration:1.1s}.shell[data-tier="2"] .bulbs i{animation-duration:.7s;background:#22e1ff;box-shadow:0 0 8px #22e1ff,0 0 16px #22e1ff}.shell[data-tier="3"] .bulbs i,.shell[data-tier="4"] .bulbs i{animation-duration:.4s;background:#ff2d9c;box-shadow:0 0 8px #ff2d9c,0 0 18px #ff2d9c}
+.shell .stagew{position:relative;width:min(100%,420px);height:236px;flex:none}
+.shell .stage{width:100%}
+@media(min-width:700px) and (min-height:760px){.shell .stagew{width:600px;height:330px}.shell .stage{width:100%;height:330px}.sbox{height:224px}.shell .msg{font-size:21px}}
+/* A phone on its side: the stage to the left, everything else beside it, and the audience stays at home. */
+@media(max-height:480px) and (orientation:landscape){.shell{display:grid;grid-template-columns:minmax(0,400px) minmax(0,280px);grid-template-rows:1fr auto auto 1fr;justify-content:center;column-gap:30px;row-gap:12px;padding:58px 16px 10px}.shell .stagew{grid-column:1;grid-row:1/5;align-self:center;width:100%;height:222px}.shell .stage{height:222px}.shell .pips{grid-column:2;grid-row:1;place-self:end center}.shell .msg{grid-column:2;grid-row:2;justify-self:center}.shell .row{grid-column:2;grid-row:3}.shell .aud{display:none}}
+.shell .spot{position:absolute;left:50%;top:-70px;width:160%;height:340px;translate:-50% 0;background:conic-gradient(from 160deg at 50% 0,transparent 0deg,#fff3 12deg,#fff1 20deg,transparent 40deg);-webkit-mask:linear-gradient(#000 45%,transparent 94%);mask:linear-gradient(#000 45%,transparent 94%);pointer-events:none;animation:sweep 6s ease-in-out infinite alternate;transform-origin:50% 0}
+.shell[data-tier="2"] .spot,.shell[data-tier="3"] .spot,.shell[data-tier="4"] .spot{background:conic-gradient(from 160deg at 50% 0,transparent 0deg,#ff2d9c44 12deg,#22e1ff22 20deg,transparent 40deg);animation-duration:2.6s}
+@keyframes sweep{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+.shell .sfx{position:absolute;inset:0;pointer-events:none;z-index:6}
+.shell .sfx i{position:absolute;width:8px;height:6px;border-radius:1px;animation:sbit 1.1s cubic-bezier(.2,.7,.4,1) forwards}
+@keyframes sbit{to{transform:translate(var(--x),calc(var(--y) + 90px)) rotate(var(--r));opacity:0}}
+.shell .sfx b{position:absolute;translate:-50% 0;font:italic 900 26px Montserrat,sans-serif;color:#fff;-webkit-text-stroke:5px #0d0424;paint-order:stroke;white-space:nowrap;animation:sfloat 1.25s ease-out forwards}
+.shell .sfx b.big{font-size:22px;color:#ffd23f}.shell .sfx b.here{color:#6dffb0;font-size:22px}
+@keyframes sfloat{0%{transform:translateY(10px) scale(.6);opacity:0}15%{transform:translateY(0) scale(1.1);opacity:1}100%{transform:translateY(-46px) scale(1);opacity:0}}
+.shell .tier{position:absolute;left:50%;top:62px;translate:-50% -50%;z-index:7;padding:6px 18px;border:3px solid #ffd23f;border-radius:10px;background:#0d0424e6;font:italic 900 24px Montserrat,sans-serif;color:#ffd23f;white-space:nowrap;opacity:0;pointer-events:none}
+.shell .tier.on{animation:tier 1.9s ease-out}
+@keyframes tier{0%{opacity:0;transform:scale(2.2) rotate(-8deg)}12%{opacity:1;transform:scale(1) rotate(-4deg)}80%{opacity:1;transform:scale(1) rotate(-4deg)}100%{opacity:0;transform:scale(.9) rotate(-4deg)}}
+.shell .pips{display:flex;gap:6px;align-items:center;min-height:14px}
+.shell .pips i{width:11px;height:11px;border-radius:3px;background:#ffffff1f;border:1px solid #ffffff33}
+.shell .pips i.on{background:linear-gradient(135deg,#fff,#b7b9c9);border-color:#fff;box-shadow:0 0 8px #22e1ff88}
+.shell .pips i.new{animation:pip .5s cubic-bezier(.3,1.6,.5,1)}
+.shell .pips b{font:italic 900 14px Montserrat,sans-serif;color:#ffd23f;margin-left:4px}
+@keyframes pip{from{transform:scale(2.2)}}
+.shell .msg.new{animation:msg .35s ease-out}
+@keyframes msg{from{opacity:0;transform:translateY(6px)}}
+.sbox.mv .lid{filter:brightness(1.12)}
+.sbox.pick::before{content:"";position:absolute;left:-1%;right:-3%;bottom:-3px;aspect-ratio:1.02;transform:scale(1.34);background:radial-gradient(closest-side,#22e1ff 52%,#22e1ff66 72%,transparent);animation:pick 1.1s ease-in-out infinite}
+@keyframes pick{0%,100%{opacity:0}50%{opacity:1}}
+.sbox.fly .lid{transform:translateY(-120%) rotate(-24deg)}
+.sbox.no{animation:nope .45s ease-in-out}
+@keyframes nope{20%,60%{transform:translateX(-9px) rotate(-3deg)}40%,80%{transform:translateX(9px) rotate(3deg)}}
+.shell.ok::after,.shell.no::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:8;animation:sflash .6s ease-out forwards}
+.shell.ok::after{background:radial-gradient(circle at 50% 50%,#ffd23f44,transparent 70%)}
+.shell.no::after{background:radial-gradient(circle at 50% 50%,transparent 40%,#ff2d5566)}
+@keyframes sflash{to{opacity:0}}
+/* The audience fills whatever room is left under the buttons, and leaves when there is none. */
+.shell .aud{position:relative;align-self:stretch;flex:1 1 0;min-height:0;max-height:210px;margin:auto -16px -16px;overflow:hidden;pointer-events:none;-webkit-mask:linear-gradient(transparent,#000 26px);mask:linear-gradient(transparent,#000 26px)}
+.aud div{position:absolute;left:50%;bottom:0;display:flex;justify-content:center;translate:-50% 0}
+.aud .back{bottom:52px;gap:4px;filter:brightness(.42)}.aud .front{gap:8px;filter:brightness(.7)}
+.aud i{position:relative;flex:none;width:54px;height:104px;display:block}.aud .front i{width:68px;height:112px}
+.aud i::after{content:"";position:absolute;left:0;right:0;bottom:0;height:52px;border-radius:26px 26px 0 0;background:linear-gradient(#3a1c78,#1a0b40)}
+.aud i:nth-child(3n)::after{background:linear-gradient(#1d3f8f,#0d1c46)}.aud i:nth-child(4n+1)::after{background:linear-gradient(#8a6a12,#33270a)}
+.aud b{position:absolute;left:50%;bottom:46px;width:var(--w);height:var(--h);margin-left:calc(var(--w)/-2);transform:rotate(var(--t));background:url(img/foil.webp) center/100% 100% no-repeat}
+.aud .sway{animation:sway var(--s) ease-in-out infinite alternate}
+@keyframes sway{from{transform:translateX(-3px) rotate(-1.5deg)}to{transform:translateX(3px) rotate(1.5deg)}}
+.shell.ok .aud i{animation:cheer .42s cubic-bezier(.3,0,.5,1) var(--d) 2 alternate}
+@keyframes cheer{to{transform:translateY(-15px)}}
+.shell.no .aud i{animation:sink 1.5s ease-in-out calc(var(--d)/3)}
+@keyframes sink{25%,75%{transform:translateY(9px) rotate(var(--t))}}
+@media(prefers-reduced-motion:reduce){.shell .bulbs i,.shell .spot,.sbox.pick::before,.shell .pips i.new,.shell .msg.new,.sbox.no,.aud i{animation:none!important}.shell .tier.on{animation:none;opacity:1}}
+
+/* Quiz */
+.qhead{display:flex;justify-content:space-between;align-items:center;color:var(--soft);font-size:14px;margin-bottom:8px}
+.prog{height:6px;border-radius:3px;background:var(--bg3);overflow:hidden;margin-bottom:16px}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--pink),var(--cyan));transition:width .3s}
+.q{font:italic 900 23px/1.2 Montserrat,sans-serif;margin:0 0 16px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;padding:14px 16px;border-radius:14px;background:var(--bg3);border:2px solid var(--line);cursor:pointer;min-height:52px;font-size:17px}
+.opt:hover{border-color:var(--cyan)}
+.opt.ok{border-color:var(--good);background:rgb(109 255 176/.12)}
+.opt.no{border-color:var(--bad);background:rgb(255 106 106/.12)}
+.opt:disabled{cursor:default}
+.fb{min-height:1.6em;margin:12px 0;font-weight:500}
+.fb small{display:block;margin-top:3px;font-size:15.5px;font-weight:400;color:var(--soft)}
+.q:focus{outline:none}
+.result{text-align:center}
+.result .big{font:italic 900 56px Montserrat,sans-serif;color:var(--sun);margin:0}
+.who{border-radius:18px;padding:20px;margin-bottom:14px;text-align:center}
+.who.r{background:linear-gradient(160deg,#2f5bd8,#152a6a)}
+.who.s{background:linear-gradient(160deg,#e3b21c,#7a5a06);color:#1a0626}
+.who.t{background:linear-gradient(160deg,#ff2d9c,#5a0b3a)}
+.who.v{background:linear-gradient(160deg,#e8e8e8,#5a5a5a);color:#111}
+.who h2{margin-bottom:6px}
+.who .face{width:120px;height:120px;margin:0 auto 10px}
+.who .pic{width:160px;height:auto;margin:0 auto 12px;border-radius:14px;border:3px solid rgb(255 255 255/.85);box-shadow:0 8px 20px rgb(0 0 0/.35)}
+
+/* News */
+.clip{border-left:4px solid var(--pink);padding:4px 0 4px 14px;margin-bottom:18px}
+.clip time{font-size:13px;color:#ff5cb2;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.clip h3{margin:2px 0 4px;font-size:19px}
+.clip p{margin:0;color:var(--soft)}
+
+/* Watch */
+.links{display:grid;gap:10px}
+.lnk{display:flex;align-items:center;gap:14px;padding:16px;border-radius:16px;background:var(--bg2);border:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.lnk b{display:block;font:italic 800 18px Montserrat,sans-serif;color:var(--cyan)}
+.lnk span{color:var(--soft);font-size:14px}
+.lnk:hover{border-color:var(--cyan)}
+.lnk .li{flex:none;width:46px;height:46px;border-radius:13px;background:#0d0424;border:1px solid var(--line);padding:8px}
+#s-watch .lnk{padding:13px 16px 13px 13px}
+#s-watch .lnk::after{content:"";flex:none;width:9px;height:9px;margin:0 3px 0 auto;border:solid var(--soft);border-width:2px 2px 0 0;transform:rotate(45deg)}
+#tracks{margin-bottom:16px}
+#deck{margin:4px 0 16px}
+
+#toast{position:fixed;left:50%;bottom:calc(var(--tabh) + var(--radio,0px) + env(safe-area-inset-bottom) + 14px);translate:-50% 0;z-index:60;width:min(92vw,440px);background:#fff;color:#1a0626;border:3px solid var(--pink);border-radius:16px;padding:10px 8px 10px 12px;display:none;gap:10px;align-items:center;box-shadow:0 12px 40px rgb(0 0 0/.5)}
+#toast.on{display:flex}
+#toast img{width:44px;flex:none}
+#toast p{margin:0;font-size:16px;flex:1}
+#toast button{flex:none;width:44px;height:44px;border:0;background:none;font-size:24px;cursor:pointer;color:#1a0626}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1><img class="logo" src="img/tuppen.png" alt="Tuppen"></h1>
+  <button class="lang" id="lang" type="button" lang="sv"><i aria-hidden="true"></i><span>Svenska</span></button>
+  <button class="count" id="count" type="button"><img src="img/rooster.png" alt=""><span class="vh" data-sv="Gömda tuppar hittade: ">Hidden roosters found: </span><span id="cnum">0/5</span></button>
+</header>
+
+<main>
+<!-- HOME -->
+<section class="screen home on" id="s-home" aria-label="Home" data-sv-aria="Hem">
+  <nav class="quick" aria-label="Straight to it" data-sv-aria="Direkt till">
+    <button type="button" data-go="round"><i><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="5" width="30" height="30" rx="6" fill="none" stroke="#3f2b80" stroke-width="2"/><path d="M11 29V20a5 5 0 0 1 5-5h8a4 4 0 0 0 4-4" fill="none" stroke="#ff2d9c" stroke-width="4.500" stroke-linecap="round"/><circle cx="11" cy="29" r="4" fill="#ffd23f"/><rect x="23.500" y="6.500" width="9" height="9" rx="1.500" fill="#eef0f7"/></svg><b class="dot" id="qrdot" hidden></b></i><span data-sv="Rundan">The round</span></button>
+    <button type="button" data-go="pet"><i><img src="img/rooster.png" alt="" width="42" height="42"></i><span>Tuppen</span></button>
+    <button type="button" data-go="selfie"><i><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M13 11l2.500-5h9l2.500 5z" fill="#d9dbe8"/><rect x="3" y="10.500" width="34" height="23" rx="5" fill="#b9bdce"/><path d="M3 18v-2.500a5 5 0 0 1 5-5h24a5 5 0 0 1 5 5V18z" fill="#eef0f7"/><circle cx="20" cy="22" r="8.500" fill="#1a0626"/><circle cx="20" cy="22" r="5.500" fill="#22e1ff"/><circle cx="18" cy="20" r="1.800" fill="#fff"/><rect x="29" y="13" width="4.500" height="3" rx="1" fill="#ffd23f"/></svg></i><span data-sv="Din låda">Your box</span></button>
+    <button type="button" data-go="catch"><i><img src="img/foil.webp" alt="" width="38" height="38"></i><span data-sv="Fånga">Catch</span></button>
+    <button type="button" data-go="radio"><i><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 12 29 4" stroke="#d9dbe8" stroke-width="2.200" stroke-linecap="round"/><rect x="3" y="11" width="34" height="22" rx="5" fill="#eef0f7"/><circle cx="13" cy="22" r="7" fill="#1a0626"/><circle cx="13" cy="22" r="3.200" fill="#ff2d9c"/><rect x="23" y="16" width="11" height="5" rx="1.500" fill="#22e1ff"/><circle cx="25.500" cy="27" r="2.200" fill="#ff2d9c"/><circle cx="31.500" cy="27" r="2.200" fill="#ffd23f"/></svg></i><span>Radio</span></button>
+  </nav>
+  <div id="almanac"></div>
+
+  <div class="card" id="bandtalk"></div>
+
+  <div class="card today" id="today">
+    <p class="kick" data-sv="Dagens pussel · Ny varje dag">Today's puzzle · New every day</p>
+    <h2 class="rtitle"><span class="rt"><span class="rtx" data-sv="Tuppens Runda">The Rooster's Round</span><span class="strut" aria-hidden="true"><img src="img/rooster.png" alt=""></span></span></h2>
+    <p id="tline" aria-live="polite"></p>
+    <div class="row" style="justify-content:center"><button class="btn" id="tgo" type="button">Play today's round</button><button class="btn gh" id="tmed" type="button" data-sv="Mina utmärkelser">My medals</button></div>
+    <div data-fika></div>
+  </div>
+
+  <div id="pet"></div>
+
+  <div class="card" id="bandfiles"></div>
+
+  <h2 class="sec" data-sv="Spel för rasten">Games for the break</h2>
+  <div class="tiles">
+    <button class="tile wide" type="button" data-go="practice"><span class="duo2" aria-hidden="true"><img src="img/band/rikko-mini.webp" alt="" width="100" height="240"><img src="img/band/box.webp" alt="" width="300" height="300"><img src="img/band/sinret-mini.webp" alt="" width="152" height="240"></span><span><b data-sv="Bandet repar">Band practice</b><span data-sv="Rikko, Sinret och en låda. Du kan inte göra fel.">Rikko, Sinret and a box. You cannot do it wrong.</span></span></button>
+    <button class="tile" type="button" data-go="catch"><svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><rect x="9" y="6" width="22" height="18" rx="3" fill="#d9dbe8"/><path d="M12 11l16 3M13 19l13-2" stroke="#8d8fa6" stroke-width="1.5"/><path d="M10 34h20" stroke="#ff2d9c" stroke-width="4" stroke-linecap="round"/></svg><b data-sv="Fånga lådorna">Catch the boxes</b><span data-sv="Rädda huvuden. Undvik pianon.">Save heads. Dodge pianos.</span></button>
+    <button class="tile" type="button" data-go="shell"><svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="16" width="10" height="14" rx="2" fill="#d9dbe8"/><rect x="15" y="10" width="10" height="14" rx="2" fill="#d9dbe8"/><rect x="28" y="16" width="10" height="14" rx="2" fill="#d9dbe8"/><circle cx="20" cy="30" r="4" fill="#ff2d9c"/></svg><b data-sv="Vilken låda?">Which box?</b><span data-sv="Tuppen är i en av dem. Följ den.">The rooster is in one. Follow it.</span></button>
+    <button class="tile" type="button" data-go="trivia"><svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="none" stroke="#22e1ff" stroke-width="3"/><text x="20" y="27" text-anchor="middle" font-size="20" font-weight="900" fill="#22e1ff" font-family="Montserrat,sans-serif">?</text></svg><b data-sv="Bandquizet">The band quiz</b><span data-sv="Åtta frågor. Några är rättvisa.">Eight questions. Some are fair.</span></button>
+    <button class="tile" type="button" data-go="who"><svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="4" width="12" height="16" rx="2" fill="#d9dbe8"/><rect x="21" y="8" width="16" height="12" rx="2" fill="#d9dbe8"/><rect x="5" y="22" width="12" height="14" rx="3" fill="#2f5bd8"/><rect x="21" y="22" width="16" height="14" rx="3" fill="#e3b21c"/></svg><b data-sv="Vem av dem är du?">Which one are you?</b><span data-sv="Rikko, Sinret, tuppen eller någon annan.">Rikko, Sinret, the rooster, or other.</span></button>
+  </div>
+
+  <div class="card" id="volcard"><div id="vols"></div></div>
+
+  <div class="card" id="radiocard"><div id="radio"></div></div>
+
+  <div id="vote" hidden></div>
+
+  <div class="card" id="medalcard">
+    <p class="kick" data-sv="Institutets register">The Institute's records</p>
+    <h3 data-sv="Utmärkelser och dagar i rad">Medals and streaks</h3>
+    <p class="small" data-sv="Kom tillbaka när du vill. Gå rundan, ta hand om Tuppen och spela. Institutet för bok, och förlåter en och annan missad dag.">Come back whenever you like. Walk the round, look after Tuppen, play the games. The Institute keeps count, and forgives the odd missed day.</p>
+    <div id="medals"></div>
+    <p class="small" style="margin:14px 0 8px" data-sv="Vill du bli påmind? Lägg in en daglig fika klockan tio i din egen kalender. Du kan ta bort den när du vill.">Would you like a reminder? Put a daily fika at ten o'clock in your own calendar. You can delete it whenever you like.</p>
+    <div class="row"><a class="btn gh" id="ics" href="fika.ics" target="_blank" rel="noopener" data-sv="Lägg in fikan i kalendern">Add the fika to my calendar</a></div>
+  </div>
+
+  <div class="card trans" id="trans">
+    <p class="kick" data-sv="Institutets officiella översättare">The Institute's official translator</p>
+    <label class="small" for="trtext" data-sv="Skriv en mening på engelska eller svenska. Institutet skickar den vidare.">Type a line in English or Swedish. The Institute will pass it on.</label>
+    <textarea id="trtext" rows="3" maxlength="2000"></textarea>
+    <div class="dirs" role="group" aria-label="Translate from" data-sv-aria="Översätt från">
+      <button class="dir" type="button" data-sl="en" data-tl="sv" aria-pressed="false">English → Svenska</button>
+      <button class="dir" type="button" data-sl="sv" data-tl="en" aria-pressed="false">Svenska → English</button>
+    </div>
+    <div class="row"><button class="btn" id="trgo" type="button" data-sv="Översätt">Translate</button></div>
+    <p class="small fine" data-sv="Översättningen öppnas på DeepLs webbplats. Institutet ansvarar inte för vad tuppen säger på något språk.">The translation opens on DeepL's website. The Institute takes no responsibility for what the rooster says in any language.</p>
+  </div>
+
+  <div class="card advice" id="welcome">
+    <p class="kick" data-sv="Ordningsregler">Ordningsregler (House rules)</p>
+    <h3 data-sv="Alla är välkomna">Everybody is welcome</h3>
+    <ol class="rules">
+      <li data-sv="Alla huvuden passar. Ingen avvisas.">Every head fits. Nobody is turned away.</li>
+      <li data-sv="Var snälla mot varandra. Det är bara tuppen som får stirra.">Be kind to each other. Only the rooster may stare.</li>
+      <li data-sv="Här talas svenska och engelska, båda med brytning.">Swedish and English are spoken here, both with an accent.</li>
+      <li data-sv="Ser du någon som står ensam, flytta på dig så att det blir plats för en låda till.">If somebody is standing alone, move over and make room for one more box.</li>
+    </ol>
+    <div class="row"><button class="btn gh" id="share" type="button" data-sv="Bjud in någon">Invite somebody</button></div>
+    <button class="roo" data-r="0" type="button" aria-label="A small rooster" data-sv-aria="En liten tupp" style="right:10px;top:10px;width:24px;height:24px"><img src="img/rooster-l.png" alt=""></button>
+  </div>
+
+  <div class="card" id="install" hidden>
+    <p class="kick" data-sv="Ha tuppen nära">Keep the rooster close</p>
+    <h3 data-sv="Lägg Tuppen på hemskärmen">Put Tuppen on your home screen</h3>
+    <p id="insttext">It is free and works without the internet. The rooster comes with it.</p>
+    <div class="row"><button class="btn" id="instbtn" type="button" hidden data-sv="Lägg till på hemskärmen">Add to home screen</button></div>
+  </div>
+  <p class="small" style="text-align:center"><span data-sv="Tuppen är bandet SP:s app: Rikko, Sinret och en tupp som ingen bjöd in.">Tuppen is the app of the band SP: Rikko, Sinret and a rooster nobody invited.</span><br><span data-sv="Institutet är påhittat. Ingen myndighet är inblandad.">The Institute is made up. No government is involved.</span><br><a href="../privacy.html" target="_blank" rel="noopener" data-sv="Integritet">Privacy</a><br><span data-sv="En produktion av Statens Huvudlådeinstitut. Bär din låda.">A Statens Huvudlådeinstitut production. Bär din låda. Wear your box.</span><br><span data-sv="Appen räknar besök anonymt, utan kakor. Poäng, vårdbetyg och bilder som du själv lämnar in skickas under ett anonymt nummer.">The app counts visits anonymously, with no cookies. Scores, care grades and any picture you hand in are sent under an anonymous number.</span></p>
+</section>
+
+<!-- PLAY -->
+<section class="screen" id="s-play" aria-label="Games" data-sv-aria="Spel">
+  <h2 data-sv="Spel">Games</h2>
+  <p class="small" data-sv="Godkända av Institutet för användning på rasten. Dina rekord hamnar på topplistan, under ett volontärnummer från Institutet. Inga namn.">Approved by the Institute for use during breaks. Your best scores go on the scoreboard, under an Institute volunteer number. No names.</p>
+  <div class="card" id="playround">
+    <p class="kick" data-sv="Spel nr 1 · Dagens pussel">Game no. 1 · The daily puzzle</p>
+    <h3 class="rtitle"><span class="rt"><span class="rtx" data-sv="Tuppens Runda">The Rooster's Round</span><span class="strut" aria-hidden="true"><img src="img/rooster.png" alt=""></span></span></h3>
+    <p data-sv="Tuppen går sin runda på Institutet. Dra en linje genom varje ruta och besök lådorna i ordning. Varje dag kommer en ny runda, samma för alla.">The rooster does his rounds of the Institute. Draw one line through every square, visiting the boxes in order. There is a new round every day, the same for everyone.</p>
+    <div id="round"></div>
+  </div>
+  <div class="card" id="practice"></div>
+  <div class="card">
+    <p class="kick" data-sv="Spel nr 2">Game no. 2</p>
+    <h3 class="rtitle ctitle"><span class="rt"><i class="fall f1" aria-hidden="true"></i><i class="fall f2" aria-hidden="true"></i><i class="fall p" aria-hidden="true"></i><i class="fall f3" aria-hidden="true"></i><span class="rtx" data-sv="Fånga lådorna">Catch the boxes</span><span class="tup" aria-hidden="true"><img src="img/rooster.png" alt=""></span></span></h3>
+    <p data-sv="Lådor faller över Sverige. Varje låda du fångar är ett huvud till i säkerhet. Pianon faller också. Välj vem som går: Rikko, Sinret, lådan eller Tuppen. Kliv åt sidan för pianon. Hur långt från Stockholm kommer ni?">Boxes are falling over Sweden. Every box you catch is one more head kept safe. Pianos are also falling. Choose who goes: Rikko, Sinret, the box or Tuppen. Step aside from pianos. How far from Stockholm can you get?</p>
+    <p class="small" data-sv-html="Dra, eller använd piltangenterna. Rekord: &lt;b id=&quot;bestcatch&quot;&gt;0&lt;/b&gt;">Drag or use the arrow keys. Best: <b id="bestcatch">0</b></p>
+    <p class="spl-streak" data-streak="catch" hidden></p>
+    <div class="row lbrow" data-lb="catch"><button class="btn" type="button" data-go="catch" data-sv="Spela">Play</button></div>
+  </div>
+  <div class="card">
+    <p class="kick" data-sv="Spel nr 3">Game no. 3</p>
+    <h3 class="rtitle stitle"><span class="rt"><span class="rtx" data-sv="Vilken låda?">Which box?</span><img class="tpk" src="img/rooster.png" alt=""><i class="bx ba" aria-hidden="true"></i><i class="bx bb" aria-hidden="true"></i><i class="bx bc" aria-hidden="true"></i></span></h3>
+    <p data-sv="Tuppen går in i en låda. Lådorna flyttas. Välj rätt låda. Det går fortare och fortare. Det var alltid lådan.">The rooster goes into a box. The boxes move. Pick the box. It gets faster. It was always the box.</p>
+    <p class="small" data-sv-html="Bästa svit: &lt;b id=&quot;bestshell&quot;&gt;0&lt;/b&gt;">Best run: <b id="bestshell">0</b></p>
+    <p class="spl-streak" data-streak="shell" hidden></p>
+    <div class="row lbrow" data-lb="shell"><button class="btn" type="button" data-go="shell" data-sv="Spela">Play</button></div>
+  </div>
+  <div class="card" id="selfcard">
+    <p class="kick" data-sv="Inte ett spel">Not a game</p>
+    <h3 data-sv="Porträttavdelningen">The portrait department</h3>
+    <p data-sv="En kamera, en folielåda och en garderob. Det går inte att förlora. Vissa har försökt.">A camera, a foil box and a wardrobe. You cannot lose. Some have tried.</p>
+    <button class="btn" type="button" data-go="selfie" data-sv="Hämta din låda">Get your box</button>
+  </div>
+  <button class="roo" data-r="1" type="button" aria-label="A small rooster" data-sv-aria="En liten tupp" style="right:0;top:2px"><img src="img/rooster.png" alt=""></button>
+</section>
+
+<!-- QUIZ -->
+<section class="screen" id="s-quiz" aria-label="Quizzes" data-sv-aria="Quiz">
+  <div id="qhome">
+    <h2 data-sv="Quiz">Quizzes</h2>
+    <p class="small" data-sv="Ditt bästa resultat hamnar på topplistan. Institutet minns de andra ändå.">Your best result goes on the scoreboard. The Institute remembers the others anyway.</p>
+    <div class="card">
+      <p class="kick" data-sv="Prov">Examination</p>
+      <h3 data-sv="SP-quizet">The SP quiz</h3>
+      <p data-sv-html="Åtta frågor om bandet, lådorna, fågeln och Sverige. Rekord: &lt;b id=&quot;bestquiz&quot;&gt;0&lt;/b&gt;/8">Eight questions on the band, the boxes, the bird and Sweden. Best score: <b id="bestquiz">0</b>/8</p>
+      <p class="spl-streak" data-streak="quiz" hidden></p>
+      <div class="row lbrow" data-lb="quiz"><button class="btn" type="button" data-go="trivia" data-sv="Starta quizet">Start the quiz</button></div>
+    </div>
+    <div class="card">
+      <p class="kick" data-sv="Personlighetstest">Personality test</p>
+      <h3 data-sv="Vem i SP är du?">Who in SP are you?</h3>
+      <p data-sv="Sex frågor. Ett resultat. Inga pengar tillbaka.">Six questions. One result. No refunds.</p>
+      <button class="btn" type="button" data-go="who" data-sv="Ta reda på det">Find out</button>
+    </div>
+  </div>
+  <div id="qrun" hidden></div>
+  <button class="roo" data-r="2" type="button" aria-label="A small rooster" data-sv-aria="En liten tupp" style="left:-6px;bottom:-34px;width:24px;height:24px"><img src="img/rooster-l.png" alt=""></button>
+</section>
+
+<!-- NEWS -->
+<section class="screen" id="s-news" aria-label="News" data-sv-aria="Nyheter">
+  <p class="kick" data-sv="Statens Huvudlådeinstitut · Nyheter">Statens Huvudlådeinstitut · Nyheter (News)</p>
+  <h2 data-sv="Nyheter från Institutet">News from the Institute</h2>
+  <p class="small" data-sv="Det senaste från bandet och tuppen, granskat av ingen.">The latest from the band and the rooster, checked by nobody.</p>
+  <div id="clips"><p data-sv="Nyheterna är på väg. Tuppen har dem.">The news is on its way. The rooster has it.</p></div>
+  <button class="btn gh" id="older" type="button" hidden data-sv="Äldre nyheter">Older news</button>
+  <button class="roo" data-r="3" type="button" aria-label="A small rooster" data-sv-aria="En liten tupp" style="right:0;top:0;width:26px;height:26px"><img src="img/rooster.png" alt=""></button>
+</section>
+
+<!-- WATCH -->
+<section class="screen" id="s-watch" aria-label="Listen" data-sv-aria="Lyssna">
+  <h2 data-sv="Lyssna">Listen</h2>
+  <div hidden>
+    <a id="wvote" hidden href="#"></a>
+  </div>
+  <h3 data-sv="Restaurerade masterinspelningar">Restored masters</h3>
+  <p class="small" data-sv="De behöver internet.">These need the internet.</p>
+  <div id="deck"></div>
+  <div id="tracks"></div>
+  <button class="roo" data-r="4" type="button" aria-label="A small rooster" data-sv-aria="En liten tupp" style="right:4px;bottom:-36px;width:24px;height:24px"><img src="img/rooster-l.png" alt=""></button>
+</section>
+</main>
+
+<nav class="tabs" aria-label="Sections" data-sv-aria="Avdelningar"><div class="in">
+  <button type="button" data-tab="home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="7" width="14" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 9l9-6 9 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span data-sv="Hem">Home</span></button>
+  <button type="button" data-tab="play"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 10v5M4.5 12.5h5" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="11" r="1.3" fill="currentColor"/><circle cx="18" cy="14" r="1.3" fill="currentColor"/></svg><span data-sv="Spel">Play</span></button>
+  <button type="button" data-tab="quiz"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.5V14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17" r="1.2" fill="currentColor"/></svg><span data-sv="Quiz">Quiz</span></button>
+  <button type="button" data-tab="news"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 9h10M7 13h10M7 17h6" stroke="currentColor" stroke-width="2"/></svg><span data-sv="Nyheter">News</span><i class="dot" id="ndot" hidden></i></button>
+  <button type="button" data-tab="watch"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg><span data-sv="Lyssna">Listen</span></button>
+</div></nav>
+
+<div id="game" role="dialog" aria-modal="true" aria-labelledby="gtitle">
+  <div class="bar"><img src="img/rooster.png" alt="" width="34" height="34"><h2 id="gtitle"></h2><button class="x" id="gclose" type="button" aria-label="Close the game" data-sv-aria="Stäng spelet">×</button></div>
+  <div class="hud" id="hud"></div>
+  <div id="gbody"></div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"><img src="img/rooster.png" alt=""><p id="toastx"></p><button type="button" id="toastc" aria-label="Close" data-sv-aria="Stäng">×</button></div>
+
+<script src="../sound.js?v=11"></script>
+<script src="../days.js?v=1"></script>
+<script src="../share.js?v=2"></script>
+<script src="../loyalty.js?v=9"></script>
+<script src="../pet.js?v=16"></script>
+<script src="../scores.js?v=5"></script>
+<script src="../round.js?v=6"></script>
+<script src="../almanac.js?v=3"></script>
+<script src="../radio.js?v=4"></script>
+<script src="../volunteers.js?v=9"></script>
+<script src="band.js?v=3"></script>
+<script src="games.js?v=7"></script>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+// Every part of the app is started on its own: if one fails, the others carry on (guard.js). Without the guard they simply start.
+const part=(name,fn,el)=>{if(window.SPGuard)return SPGuard.run(name,fn,el);try{return fn();}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem('sp.'+k);return v===null?d:JSON.parse(v);}catch(e){return d;}},set(k,v){try{localStorage.setItem('sp.'+k,JSON.stringify(v));}catch(e){}}};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const now=new Date(),xmas=now.getMonth()===11||(now.getMonth()===0&&now.getDate()<=6);
+if(xmas)document.body.classList.add('xmas');
+if(now<new Date('2027-02-12T00:00:00+11:00')){$('vote').hidden=false;$('wvote').hidden=false;$('wvote').addEventListener('click',e=>{e.preventDefault();const t=document.querySelector('[data-tab="home"]');if(t)t.click();setTimeout(()=>goTo($('vote')),60);});}
+/* Language: same choice as the website (shared storage), Swedish phones get Swedish */
+const qs=new URLSearchParams(location.search).get('lang');
+let lang='en';try{const st=localStorage.getItem('sp-lang');if(qs==='sv'||qs==='en'){lang=qs;localStorage.setItem('sp-lang',qs);}else if(st==='sv'||st==='en')lang=st;else if(/^sv\b/i.test(navigator.language||''))lang='sv';}catch(e){if(qs==='sv')lang='sv';}
+const SV=lang==='sv',L=(en,sv)=>SV?sv:en;
+if(SV){
+  document.documentElement.lang='sv';$('ics').href='fika-sv.ics';
+  document.querySelectorAll('[data-sv]').forEach(e=>e.textContent=e.dataset.sv);
+  document.querySelectorAll('[data-sv-html]').forEach(e=>e.innerHTML=e.dataset.svHtml);
+  document.querySelectorAll('[data-sv-aria]').forEach(e=>e.setAttribute('aria-label',e.dataset.svAria));
+  const lb=$('lang');lb.classList.add('en');lb.lang='en';lb.querySelector('span').textContent='English';
+}
+$('lang').addEventListener('click',()=>{const n=SV?'en':'sv';try{localStorage.setItem('sp-lang',n);}catch(e){}location.href='./?lang='+n;});
+const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const goTo=(el,block)=>{if(el)el.scrollIntoView({behavior:calm()?'auto':'smooth',block:block||'start'});};
+const share=(text,btn,go)=>{if(window.SPShare)SPShare.send(text,SPShare.link('app/'+(go?'?go='+go:''),SV),{sv:SV,btn});};
+const toPractice=()=>{tab('play');gcount('play/practice');setTimeout(()=>goTo($('practice')),60);};
+const toRound=()=>{tab('play');gcount('play');setTimeout(()=>goTo($('playround')),60);};
+part('sound',()=>SPSound.button($('count').parentNode,{sv:SV,cls:'count snd',before:$('lang')}));
+part('loyalty',()=>SPLoyal.init({sv:SV}));
+part('almanac',()=>SPAlmanac.mount($('almanac'),{sv:SV,onRound:toRound,onPet:()=>goTo($('pet'))}),$('almanac'));
+part('pet',()=>SPPet.mount($('pet'),{sv:SV,img:'img/rooster-xl.webp',where:'phone',big:true,hat:xmas,tag:L('He has never explained himself. Tap him if you must.','Han har aldrig förklarat sig. Tryck på honom om du måste.')}),$('pet'));
+const song=new URLSearchParams(location.search).get('song');
+part('band',()=>SPBand.talk($('bandtalk'),{sv:SV,link:'app/?go=band',level:2}),$('bandtalk'));
+part('files',()=>SPBand.files($('bandfiles'),{sv:SV}),$('bandfiles'));
+part('practice',()=>SPBand.practice($('practice'),{sv:SV,song}),$('practice'));
+part('who',()=>{const w=SPBand.today(),i=document.querySelector('.ctitle .tup img');if(w!=='t')i.src='img/band/'+{r:'rikko-mini',s:'sinret-mini',b:'box'}[w]+'.webp';});
+part('radio',()=>SPRadio.mount($('radio'),{sv:SV,base:'../media/'}),$('radio'));
+part('round',()=>SPRound.mount($('round'),{sv:SV,img:'img/rooster.png'}),$('round'));
+const vol=part('volunteers',()=>SPVolunteers.mount($('vols'),{sv:SV,base:'../'}),$('vols'));
+part('medals',()=>{SPLoyal.shelf($('medals'));const tl=()=>{const r=SPLoyal.roundToday();$('tline').textContent=SPLoyal.roundLine();$('tgo').textContent=r.done?L('Walk it again','Gå den igen'):L("Play today's round",'Spela dagens runda');$('today').classList.toggle('done',!!r.done);$('qrdot').hidden=!!r.done;};tl();addEventListener('sp-loyal',tl);addEventListener('sp-newday',tl);},$('medals'));
+$('tgo').addEventListener('click',toRound);
+$('tmed').addEventListener('click',()=>goTo($('medalcard')));
+part('scores',()=>{document.querySelectorAll('[data-lb]').forEach(h=>SPScores.toggle(h,h.dataset.lb,{sv:SV,cls:'btn gh'}));['catch','shell','quiz'].forEach(g=>{const b=store.get('best'+g,0);if(b>0)SPScores.submit(g,b);});});
+
+/* The Institute's official translator: passes the line on to DeepL, with both languages and the text in the address.
+   Not to Google Translate: some phones hand that address to the Google Translate app, which drops the text and shows the two languages it was used for last. */
+{let sl=SV?'sv':'en',tl=SV?'en':'sv';
+ const dirs=[...document.querySelectorAll('.trans .dir')],tx=$('trtext');
+ const setDir=()=>dirs.forEach(d=>d.setAttribute('aria-pressed',String(d.dataset.sl===sl)));
+ dirs.forEach(d=>d.addEventListener('click',()=>{sl=d.dataset.sl;tl=d.dataset.tl;setDir();}));setDir();
+ tx.placeholder=L('Example: Where is the rooster?','Till exempel: Var är tuppen?');
+ $('trgo').addEventListener('click',()=>{const t=tx.value.trim();if(!t){say(L('Type something first. The rooster is waiting.','Skriv något först. Tuppen väntar.'));tx.focus();return;}
+  // DeepL divides its address at slashes, so a slash in the text itself gets a backslash in front of it.
+  window.open(`https://www.deepl.com/translator#${sl}/${tl}/${encodeURIComponent(t.replace(/[\\/|]/g,'\\$&'))}`,'_blank','noopener');});}
+
+/* Toast */
+let tt;
+function say(t){$('toastx').textContent=t;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),3800);}
+$('toastc').onclick=()=>$('toast').classList.remove('on');
+
+/* Tabs */
+const tabs=[...document.querySelectorAll('nav.tabs button')];
+// The phone's Back button (guard.js, SPBack): it closes what is open, a quiz goes back to the quizzes, every other tab goes back to Home, and only from Home does it leave the app.
+const layer=close=>window.SPBack?SPBack.open(close):()=>{};
+try{history.scrollRestoration='manual';}catch(e){}
+let at='home',tabOff=null,quizOff=null;const place={};
+const drop=f=>{if(f)f();return null;};
+function tab(name){
+  if(!document.getElementById('s-'+name))return;
+  const same=name===at;if(!same)place[at]=scrollY;at=name;
+  tabs.forEach(b=>b.toggleAttribute('aria-current',false));
+  const b=tabs.find(b=>b.dataset.tab===name);if(b)b.setAttribute('aria-current','page');
+  document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id==='s-'+name));
+  if(name==='home')tabOff=drop(tabOff);else if(!tabOff)tabOff=layer(()=>{tabOff=null;tab('home');});
+  if(name==='news')loadNews();
+  if(name==='quiz'&&!$('qrun').hidden&&qdone)quizHome();
+  quizHold();
+  if(same)scrollTo({top:0,behavior:calm()?'auto':'smooth'});else scrollTo(0,place[name]||0);
+}
+tabs.forEach(b=>b.addEventListener('click',()=>{tab(b.dataset.tab);gcount(b.dataset.tab);}));
+// Visit counter (GoatCounter, anonymous, no cookies): each tab counts as its own page, e.g. /app/play.
+function gcount(name){if(window.SPCount)SPCount('/app/'+name,'App: '+name);}
+gcount('home');
+
+/* Home: invite somebody */
+$('share').addEventListener('click',e=>share(L('This is Tuppen, an app with one chrome rooster and a new puzzle every day. There is room for one more head at the State Institute for Head Boxes. Every head fits.','Det här är Tuppen, en app med en kromtupp och ett nytt pussel varje dag. Det finns plats för ett huvud till på Statens Huvudlådeinstitut. Alla huvuden passar.'),e.currentTarget));
+
+/* Install */
+let deferred=null;
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+if(!standalone){
+  $('install').hidden=false;
+  if(ios)$('insttext').innerHTML=L('It is free and works without the internet. In Safari, tap the <b>Share</b> button, then <b>Add to Home Screen</b>.','Den är gratis och fungerar utan internet. Tryck på <b>Dela</b> i Safari och sedan på <b>Lägg till på hemskärmen</b>.');
+  else $('insttext').innerHTML=L('It is free and works without the internet. In your browser menu, choose <b>Install app</b> or <b>Add to Home screen</b>.','Den är gratis och fungerar utan internet. Välj <b>Installera app</b> eller <b>Lägg till på startskärmen</b> i webbläsarens meny.');
+}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('instbtn').hidden=false;$('insttext').textContent=L('It is free and works without the internet. The rooster comes with it.','Den är gratis och fungerar utan internet. Tuppen följer med.');});
+$('instbtn').addEventListener('click',async()=>{if(!deferred)return;deferred.prompt();const r=await deferred.userChoice;deferred=null;$('instbtn').hidden=true;if(r.outcome==='accepted')say(L('Installed. The rooster is now in your phone.','Installerad. Tuppen bor nu i din mobil.'));});
+addEventListener('appinstalled',()=>{$('install').hidden=true;});
+// Arriving from the website's big rooster button: bring the install card to the top and point at it.
+if(!standalone&&new URLSearchParams(location.search).get('install')==='1'){const c=$('install');$('s-home').prepend(c);c.classList.add('glow');}
+
+/* Hidden roosters */
+const found=SV?['Du hittade tuppen. Han var inte bjuden.','Så det var där han var.','Den vet var du bor.','Vänd dig inte om. För sent.','Han var där hela tiden. Det är han alltid.']:['You found the rooster. He was not invited.','So that is where it was.','It knows where you live.','Do not turn around. Too late.','He was there the whole time. He always is.'];
+const roos=[...document.querySelectorAll('.roo')];
+let got=store.get('roos',[]);got=Array.isArray(got)?roos.map(r=>+r.dataset.r).filter(n=>got.includes(n)):[];
+const paint=()=>{roos.forEach(r=>r.classList.toggle('got',got.includes(+r.dataset.r)));$('cnum').textContent=`${got.length}/${roos.length}`;};
+paint();
+roos.forEach(r=>r.addEventListener('click',()=>{
+  const n=+r.dataset.r;
+  if(got.includes(n)){say(L('You have already found this one. He remembers.','Den här har du redan hittat. Han minns.'));return;}
+  got.push(n);store.set('roos',got);paint();if(window.SPSound)SPSound.play(got.length===roos.length?'win':'cluck');if(got.length===roos.length&&window.SPLoyal)SPLoyal.award('hunt');
+  say(got.length===roos.length?L('All five found. Bär din låda, with pride.','Alla fem hittade. Bär din låda, med stolthet.'):found[n%found.length]);
+}));
+$('count').addEventListener('click',()=>say(got.length===roos.length?L('All five found. Wear your box with pride.','Alla fem hittade. Bär din låda med stolthet.'):L(`${roos.length-got.length} roosters are still hiding in this app. Look in every section.`,`${roos.length-got.length} tuppar gömmer sig fortfarande i appen. Titta i varje del.`)));
+
+/* Launchers */
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g)return;
+  const w=g.dataset.go;
+  if(w==='catch'||w==='shell')game(w);
+  else if(w==='practice')toPractice();else if(w==='round')toRound();else if(w==='pet')goTo($('pet'));else if(w==='radio')goTo($('radiocard'),'center');
+  else if(w==='trivia'){tab('quiz');startTrivia();}else if(w==='who'){tab('quiz');startWho();}
+  else if(w==='selfie'&&vol)vol.open(g);
+});
+const showBest=()=>{$('bestcatch').textContent=store.get('bestcatch',0);$('bestshell').textContent=store.get('bestshell',0);$('bestquiz').textContent=store.get('bestquiz',0);};
+showBest();
+
+/* Game overlay. The two arcade games are in games.js. While a game is open the page behind it is switched off, and closing it puts you back where you were. */
+let stopGame=null,backTo=null,held=false,gameOff=null;
+const behind=()=>[document.querySelector('header'),document.querySelector('main'),document.querySelector('nav.tabs')];
+const hold=v=>{v=!!v;if(v===held)return;held=v;if(window.SPLoyal)SPLoyal.hold(v);};
+const env={SV,L,pick,esc,store,share,hold,stop:f=>{stopGame=f;},hud:h=>{$('hud').innerHTML=h;},focus:el=>{if(el)el.focus({preventScroll:true});},
+ open(title){
+  $('gtitle').textContent=title;$('hud').innerHTML='';$('gbody').innerHTML='';
+  backTo=document.activeElement;behind().forEach(e=>{e.inert=true;e.classList.add('still');});if(window.SPRadio)SPRadio.soft(true);
+  $('game').classList.add('on');document.body.style.overflow='hidden';fitGame();
+  if(window.visualViewport){visualViewport.addEventListener('resize',fitGame);visualViewport.addEventListener('scroll',fitGame);}
+  gameOff=drop(gameOff);gameOff=layer(()=>{gameOff=null;closeGame();});return $('gbody');
+ }};
+/* The game always fills the part of the screen you can see, even if the page is zoomed or wider than the phone. */
+function fitGame(){const g=$('game').style,v=window.visualViewport;
+ if(v&&$('game').classList.contains('on')&&(Math.abs(v.width-innerWidth)>1||Math.abs(v.height-innerHeight)>1||v.offsetLeft||v.offsetTop)){g.inset='auto';g.left=v.offsetLeft+'px';g.top=v.offsetTop+'px';g.width=v.width+'px';g.height=v.height+'px';}
+ else{g.inset=g.left=g.top=g.width=g.height='';}}
+function game(w){if($('game').classList.contains('on'))return;if(!window.SPGames){say(L('The games have not arrived. Try again when you have the internet.','Spelen har inte kommit fram. Försök igen när du har internet.'));return;}part('game',()=>SPGames[w](env),$('gbody'));gcount('play/'+w);}
+function closeGame(){
+  if(stopGame){stopGame();stopGame=null;}hold(false);
+  behind().forEach(e=>{e.inert=false;e.classList.remove('still');});if(window.SPRadio)SPRadio.soft(false);
+  if(window.visualViewport){visualViewport.removeEventListener('resize',fitGame);visualViewport.removeEventListener('scroll',fitGame);}
+  $('game').classList.remove('on');fitGame();document.body.style.overflow='';$('gbody').innerHTML='';showBest();
+  if(backTo&&backTo.isConnected)backTo.focus({preventScroll:true});backTo=null;
+  gameOff=drop(gameOff);
+}
+$('gclose').addEventListener('click',closeGame);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('game').classList.contains('on'))closeGame();});
+$('game').addEventListener('keydown',e=>{if(e.key!=='Tab')return;const f=[...$('game').querySelectorAll('button:not(:disabled)')].filter(b=>b.offsetParent);if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus();}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}});
+
+/* QUIZ: trivia */
+const pool=[
+ ['What do the band wear on their heads?','Foil boxes',['Tea cosies','Fishbowls','Very small hats']],
+ ['Which city are SP from?','Stockholm',['Oslo','Copenhagen','Reykjavik']],
+ ['What is the rooster called?','Tuppen',['Kenneth','Sven','Gerald']],
+ ['What does "Bär din låda" mean?','Wear your box',['Bring your lunch','Mind the gap','Box your bear']],
+ ['What does Rikko play?','Guitar',['Keys','The triangle','Nothing. He stands there']],
+ ['What does Sinret play?','Keys',['Guitar','Bagpipes','The rooster']],
+ ['What colour is Rikko\u2019s suit?','Blue',['Yellow','Chrome','Beige']],
+ ['What colour is Sinret\u2019s suit?','Yellow',['Blue','Pink','Foil']],
+ ['When did the band start recording?','October 1967',['March 1999','Last Tuesday','They have not started']],
+ ['How many copies did the album sell in Sweden?','50,000',['Seven','12 million','Nobody counted']],
+ ['What did the King declare?','SP Day',['A box shortage','A rooster amnesty','Nothing. He was busy']],
+ ['Where had they come home from before recording?','San Francisco',['Space','Adelaide','The shops']],
+ ['Who publishes the band\u2019s films?','The State Institute for Head Boxes',['The Royal Rooster Society','Box Monthly','Their mum']],
+ ['What colour is Tuppen\u2019s comb?','Hot pink',['Red','Chrome','He has no comb']],
+ ['How many times has Tuppen explained himself?','Never',['Once, in 1972','Twice','Every Tuesday']],
+ ['How many roosters are hidden in this app?','Five',['One','Forty','None. Roosters cannot hide']],
+ ['A foil box keeps the rain off your what?','Your thoughts',['Your shoes','Your lunch','Your rooster']],
+ ['Where are the band officially listed?','Adelaide, South Australia',['Stockholm only','The moon','Nobody knows']],
+ ['Which film is about a man who meets a giant clam?','Odyssén',['Blue VW','The Midnight Light','Tonal Dump']],
+ ['How is Blue VW played?','Straight',['Backwards','At double speed','By the rooster']],
+ ['Who asks you for directions when you wear a box?','Nobody',['Everybody','Only the rooster','Tourists']],
+ ['Which box is taller?','Rikko\u2019s',['Sinret\u2019s','They are the same','The rooster\u2019s']],
+ ['When did Tuppen hatch?','12 May 1969',['1 April 1967','Christmas Day','He was never an egg']],
+ ['Where did Tuppen\u2019s egg sit for nine months?','On the synth, as a lamp',['In a fridge','Under Rikko\u2019s box','In the post']],
+ ['What came back from space after the band opened their box lids in 1968?','A chrome egg',['A postcard','Their lids','A small piano']],
+ ['In Catch the boxes, what should you step aside from?','Pianos',['Boxes','Chrome eggs','The King']],
+ ['Who replaced the angel on the Institute\u2019s Christmas tree?','The rooster',['Rikko','A small box','Volunteer 14']],
+ ['How long is the documentary Mystery or Myth?','8 minutes 45',['40 minutes','Three hours','Nobody has finished it']],
+ ['What do Swedes do at ten and at three?','They stop for fika',['They count their boxes','They sleep','They look for the rooster'],'Coffee, something sweet, and people. The people are the important part.'],
+ ['What does "lagom" mean?','Just the right amount',['Far too much','A kind of herring','Later'],'Not too much, not too little. English has no word for it, and has been told.'],
+ ['Which day is lillördag, or "little Saturday"?','Wednesday',['Friday','Sunday','The day the rooster decides'],'It is true. A small party in the middle of the week.'],
+ ['When is Waffle Day in Sweden?','25 March',['1 April','30 February','Every Monday'],'It is true. Vårfrudagen, Our Lady\u2019s Day, sounded like våffeldagen, so everybody had waffles.'],
+ ['When is Cinnamon Bun Day?','4 October',['14 July','31 December','It is over'],'It is true, and it has been since 1999.'],
+ ['What happened in Sweden early on 3 September 1967?','Everybody started driving on the right',['The band broke up','Boxes became law','The rooster got a licence'],'It is true. At five in the morning everybody stopped, changed sides, and went on.'],
+ ['What do many Swedes watch at three o\u2019clock on Christmas Eve?','Donald Duck',['The news','Mystery or Myth?','The oven'],'It is true, every year since 1960, or thereabouts. The presents have to wait.'],
+ ['What does allemansrätten give everybody in Sweden?','The right to walk freely in nature',['A free box','A day off','One rooster each'],'Do not disturb, do not destroy. That is the whole rule.'],
+ ['Which animals do people pretend to be round the midsummer pole?','Small frogs',['Small roosters','Small moose','Small pianos'],'Grown adults, hopping. No ears and no tails, says the song.'],
+ ['How do some people in the north of Sweden say yes?','They breathe in, quickly',['They nod the whole box','They ring a bell','They say no twice'],'It is true. Nobody is choking.'],
+ ['When do Swedes traditionally eat a semla, the cream bun with a lid?','On Fat Tuesday',['At midsummer','On 6 June','Never before 3:12'],'In practice they start in January, and nobody has been arrested.'],
+ ['What do people wear on their heads at a Swedish crayfish party?','A small paper hat',['A crayfish','Nothing','A colander'],'The Institute has sent a letter about boxes. There has been no reply.'],
+ ['What is a tupplur?','A short nap',['An alarm clock for roosters','A trumpet','A lost feather'],'It means a rooster nap.'],
+ ['At what time does Tuppen crow every morning?','3:12',['7:00','At lunch','He has a snooze button'],'It was in the news in 2014. The neighbours were asked. They were tired.'],
+ ['Where should you open a tin of surströmming, fermented herring?','Outdoors',['In a lift','In a box','In a library'],'Sweden is divided on what to do next.'],
+ ['On which date did the King declare SP Day?','6 June',['1 April','29 February','Last Tuesday'],'In 1970. It is also Sweden\u2019s national day, which is a coincidence.'],
+ ['What do Swedes do with their shoes when they visit somebody?','Take them off',['Polish them','Put them in a box','Give them to the host'],'It is true. Check your socks before you leave home.'],
+ ['What does Lucia wear on 13 December?','A crown of candles',['A foil box','A rooster','A cinnamon bun'],'Most of the candles run on batteries now. The Institute was relieved.'],
+ ['What do Swedes call the second cup of coffee?','Påtår',['Fika two','Kuckeliku','Nobody admits to it'],'The third is called tretår. After that nobody counts.'],
+ ['What is the classic Swedish cottage painted?','Red, with white corners',['Chrome','See-through','Yellow, out of respect for Sinret'],'The colour comes from the copper mine in Falun.'],
+ ['What does a rooster say in Swedish?','Kuckeliku',['Cock-a-doodle-doo','Mjau','Nothing. He never explains himself']],
+ ['What do you do with yesterday in the Institute\u2019s almanac?','Tear it off',['Frame it','Apologise for it','Give it to the rooster']],
+ ['How many times does the rooster walk through each square on his round?','Exactly once',['Twice','As often as he likes','He flies']],
+ ['What happens if your name is not in the Swedish almanac?','The Institute issues you a day',['You must change your name','You get no coffee','You are sent to Norway'],'Every name gets a day. Ask at the Name Day Office.'],
+ ["How many folds are there in the foil?", "312", ["Seven", "40", "It depends who is folding"], "Nobody has counted. That is simply how many there are."],
+ ["What was Rikko bidding on when he came home with a guitar?", "A gate", ["A boat", "A box", "The auctioneer"], "He has written a song about it. It is closed."],
+ ["What does Sinret leave in every song?", "Room for the missing key", ["A yawn", "His coat", "An apology"], "One note that nobody plays. That is him."],
+ ["What do you hear if you put your ear to the box?", "The sea at Semaphore, in Adelaide", ["Your own thoughts", "The King", "Jazz"], "At about half past four. The tide is going out."],
+ ["How many strings does Rikko\u2019s guitar have?", "Five", ["Six", "Four", "None. It is a gate"], "He is saving the sixth."],
+ ["What is fredagsmys?", "Crisps and television on a Friday evening", ["A sauna for pets", "A tax form", "A kind of knitted jumper"], "A blanket is optional but recommended."],
+ ["Which dish has become the Swedish Friday dinner?", "Tacos", ["Fermented herring", "Cream buns", "Boxed lunch"], "It is true. With cucumber, and nobody can explain why."],
+ ["What does Systembolaget, a state shop, sell?", "Wine and spirits", ["Boxes", "Train tickets", "Roosters"], "It is true. On Saturdays it closes in the afternoon. On Sundays it does not open."],
+ ["What do you take in many Swedish shops before it is your turn?", "A queue ticket", ["A deep breath", "A small rooster", "A photograph"], "It is true. Without one you are not there."],
+ ["What do you do on a gökotta?", "Get up at dawn and listen to the birds", ["Eat eggs backwards", "Paint a cuckoo clock", "Wave at trains"], "It is true, often on Ascension Day. The rooster believes it is about him."],
+ ["How many letters come after Z in the Swedish alphabet?", "Three", ["None", "One", "Eleven"], "Å, Ä and Ö. They are letters, not decorations."],
+ ["What is Pippi Longstocking called in Swedish?", "Pippi Långstrump", ["Pippi Box", "Greta", "Kuckeliku"], "She can lift a horse. The Institute has written to her about the pianos."],
+ ["What came from a Swedish engineer in 1959?", "The three-point seat belt", ["The foil box", "The piano", "The escalator"], "It is true. Volvo let everybody use it for free. Good for heads."],
+ ["Which colours do the Swedish flag and the band\u2019s suits have in common?", "Blue and yellow", ["Chrome and pink", "Red and white", "Foil and more foil"], "Nobody planned it. That is what they say."],
+ ["What do you do when you go plogging?", "Jog and pick up litter", ["Plough snow in slippers", "Cook outdoors", "Write to the council"], "It is true, and it began in Sweden."],
+ ["What is the Icehotel in the far north of Sweden built of?", "Ice and snow", ["Foil", "Crispbread", "Red paint"], "It is true. It is built again every winter, because every spring it leaves."],
+ ["How long is Vasaloppet, the great ski race?", "90 kilometres", ["9 kilometres", "900 kilometres", "Until lunch"], "It is true. There is blueberry soup on the way."],
+ ["What sank in Stockholm in 1628, about twenty minutes into its first voyage?", "The warship Vasa", ["A piano", "The first box", "A ferry to Finland"], "It is true. They got it up again in 1961, and now people queue to see it."],
+ ["What does smörgås, the Swedish word for a sandwich, mean piece by piece?", "Butter goose", ["Bread bird", "Table box", "Nothing at all"], "It is true. Nobody knows where the goose went."],
+ ["When do Swedes light bonfires and sing to the spring?", "On 30 April", ["At midsummer", "On Lucia", "When the rooster says so"], "The spring is sung in, whether it has arrived or not."],
+ ["On which day do Swedish children get their sweets, by old habit?", "Saturday", ["Monday", "Every day but Saturday", "The day the dentist is away"], "It is true. The advice was once given for the sake of the teeth."],
+ ["What is Jansson\u2019s temptation?", "Potatoes, sprats and cream", ["A crime novel", "A hat shop", "One of our films"], "It is true. Nobody agrees on who Jansson was."],
+ ["Where does the journey in Catch the boxes begin?", "Stockholm", ["Adelaide", "Borlänge", "Space"], "Some have gone further than Adelaide."],
+ ["What does Tuppen do with the tea towel?", "He sleeps under it", ["He dries the dishes", "He flies it as a flag", "He sells it"], "From eight in the evening, if somebody tucks him in."],
+ ["What does everybody have on their head in the volunteers\u2019 gallery?", "A foil box", ["A moustache", "A hat", "A small cloud"], "Every head fits."],
+ ["What does Tuppen bring back, now and then?", "A frisbee", ["A stick", "The newspaper", "Rikko"], "Nobody at the Institute had seen it before."],
+ ["How does the Institute end the old saying “Away is good, but...”?", "A box is best", ["Home is best", "Coffee is better", "The rooster is gone"], "It is an old saying, nearly."]
+];
+const poolSV=[["Vad bär bandet på huvudet?", "Folielådor", ["Tehuvor", "Akvarier", "Mycket små hattar"]], ["Vilken stad kommer SP från?", "Stockholm", ["Oslo", "Köpenhamn", "Reykjavik"]], ["Vad heter tuppen?", "Tuppen", ["Kenneth", "Sven", "Gerald"]], ["Hur säger man \"Bär din låda\" på engelska?", "Wear your box", ["Bring your lunch", "Mind the gap", "Box your bear"]], ["Vad spelar Rikko?", "Gitarr", ["Keyboard", "Triangel", "Ingenting. Han står bara där"]], ["Vad spelar Sinret?", "Keyboard", ["Gitarr", "Säckpipa", "Tuppen"]], ["Vilken färg har Rikkos kostym?", "Blå", ["Gul", "Krom", "Beige"]], ["Vilken färg har Sinrets kostym?", "Gul", ["Blå", "Rosa", "Folie"]], ["När började bandet spela in?", "Oktober 1967", ["Mars 1999", "I tisdags", "De har inte börjat"]], ["Hur många exemplar sålde albumet i Sverige?", "50 000", ["Sju", "12 miljoner", "Ingen räknade"]], ["Vad utlyste kungen?", "SP-dagen", ["Lådbrist", "Amnesti för tuppar", "Ingenting. Han var upptagen"]], ["Varifrån kom de hem innan inspelningen?", "San Francisco", ["Rymden", "Adelaide", "Affären"]], ["Vem ger ut bandets filmer?", "Statens Huvudlådeinstitut", ["Kungliga Tuppsällskapet", "Tidningen Lådan", "Deras mamma"]], ["Vilken färg har Tuppens kam?", "Knallrosa", ["Röd", "Krom", "Han har ingen kam"]], ["Hur många gånger har Tuppen förklarat sig?", "Aldrig", ["En gång, 1972", "Två gånger", "Varje tisdag"]], ["Hur många tuppar gömmer sig i den här appen?", "Fem", ["En", "Fyrtio", "Inga. Tuppar kan inte gömma sig"]], ["En folielåda håller regnet borta från vad?", "Dina tankar", ["Dina skor", "Din matsäck", "Din tupp"]], ["Var står bandet officiellt listat?", "Adelaide, South Australia", ["Bara i Stockholm", "På månen", "Ingen vet"]], ["Vilken film handlar om en man som möter en jättemussla?", "Odyssén", ["Blue VW", "The Midnight Light", "Tonal Dump"]], ["Hur spelas Blue VW?", "På allvar", ["Baklänges", "I dubbel hastighet", "Av tuppen"]], ["Vem frågar dig om vägen när du bär låda?", "Ingen", ["Alla", "Bara tuppen", "Turister"]], ["Vilken låda är högst?", "Rikkos", ["Sinrets", "De är lika höga", "Tuppens"]], ["När kläcktes Tuppen?", "12 maj 1969", ["1 april 1967", "Juldagen", "Han var aldrig ett ägg"]], ["Var låg Tuppens ägg i nio månader?", "På synten, som lampa", ["I ett kylskåp", "Under Rikkos låda", "På posten"]], ["Vad kom tillbaka från rymden när bandet öppnade lådlocken 1968?", "Ett kromägg", ["Ett vykort", "Deras lock", "Ett litet piano"]], ["Vad ska man kliva undan för i Fånga lådorna?", "Pianon", ["Lådor", "Kromägg", "Kungen"]], ["Vem ersatte ängeln i Institutets julgran?", "Tuppen", ["Rikko", "En liten låda", "Volontär 14"]], ["Hur lång är dokumentären Mysterium eller myt?", "8 minuter och 45 sekunder", ["40 minuter", "Tre timmar", "Ingen har sett klart den"]],
+ ["Vad gör Institutet klockan tio och klockan tre?","Fikar",["Räknar lådor","Sover","Sjunger"],"Kaffe, något sött och folk. Det är folket som är det viktiga."],["Vad står det på stämpeln när dagens sysslor är klara?","Lagom",["Underbart","Avslag","Tupp"],"Bättre beröm än så delar Institutet inte ut."],["Vilken dag är lillördag?","Onsdag",["Fredag","Söndag","Den dag tuppen bestämmer"],"Ett litet kalas mitt i veckan."],["Vilken dag är våffeldagen?","Den 25 mars",["Den 1 april","Den 30 februari","Varje måndag"],"Det är sant. Vårfrudagen lät som våffeldagen, så det blev våfflor."],["När är kanelbullens dag?","Den 4 oktober",["Den 14 juli","Den 31 december","Den är över"],"Det är sant, och har varit det sedan 1999."],["Vad hände i Sverige tidigt på morgonen den 3 september 1967?","Alla började köra på höger sida",["Bandet splittrades","Det blev lag på låda","Tuppen tog körkort"],"Dagen H. Klockan fem stannade alla, bytte sida och körde vidare."],["Vad ser många på tv klockan tre på julafton?","Kalle Anka",["Nyheterna","Mysterium eller myt?","Ugnen"],"Varje år sedan 1960, ungefär. Julklapparna får vänta."],["Vad ger allemansrätten alla rätt till?","Att röra sig fritt i naturen",["En gratis låda","En ledig dag","En tupp var"],"Inte störa, inte förstöra. Det är hela regeln."],["Vilka är lustiga att se?","Små grodorna",["Små tupparna","Små pianona","Små lådorna"],"Vuxna människor, hoppande. Ej öron, ej svansar."],["Hur säger man ibland ja i Norrland?","Man drar in luft",["Man nickar med hela lådan","Man ringer i en klocka","Man säger nej två gånger"],"Det är sant. Det är ingen fara med någon."],["När äter man semla, enligt traditionen?","På fettisdagen",["På midsommar","Den 6 juni","Aldrig före klockan 3.12"],"I praktiken börjar man i januari. Ingen har gripits."],["Vad har man på huvudet på en kräftskiva?","En liten pappershatt",["En kräfta","Ingenting","Ett durkslag"],"Institutet har skrivit ett brev om lådor. Det har inte kommit något svar."],["Vad är en tupplur?","En kort stunds sömn",["En väckarklocka för tuppar","Ett blåsinstrument","En borttappad fjäder"],"Tjugo minuter, med ett öga öppet."],["Hur dags gal Tuppen varje morgon?","Klockan 3.12",["Klockan 7.00","Vid lunch","Han snoozar"],"Det stod i nyheterna 2014. Grannarna fick frågan. De var trötta."],["Var ska man öppna en burk surströmming?","Utomhus",["I en hiss","I en låda","På ett bibliotek"],"Vad man gör sedan är landet delat om."],["Vilket datum utlyste kungen SP-dagen?","Den 6 juni",["Den 1 april","Den 29 februari","I tisdags"],"År 1970. Att det också är nationaldagen är en ren tillfällighet."],["Vad gör man med skorna när man är hembjuden till någon?","Tar av sig dem",["Putsar dem","Lägger dem i en låda","Ger dem till värden"],"Kontrollera strumporna innan du går hemifrån."],["Vad har Lucia på huvudet?","En krona med ljus",["En folielåda","En tupp","En kanelbulle"],"De flesta ljusen går på batteri numera. Institutet drog en suck av lättnad."],["Vad heter den tredje koppen kaffe?","Tretår",["Nattår","Sista tåget","Den räknas inte"],"Den andra heter påtår. Efter tretår räknar ingen."],["Hur ser den klassiska svenska stugan ut?","Röd med vita knutar",["Krom","Genomskinlig","Gul, av respekt för Sinret"],"Färgen kommer från gruvan i Falun."],["Vad säger en tupp på engelska?","Cock-a-doodle-doo",["Kuckeliku","Good morning","Ingenting. Han förklarar sig aldrig"]],["Vad gör man med gårdagen i Institutets almanacka?","Man river av den",["Man ramar in den","Man ber om ursäkt för den","Man ger den till tuppen"]],["Hur många gånger går tuppen genom varje ruta på sin runda?","Exakt en gång",["Två gånger","Så ofta han vill","Han flyger"]],["Vad händer om ditt namn inte står i almanackan?","Institutet utfärdar en egen dag åt dig",["Du får byta namn","Du får inget kaffe","Du skickas till Norge"],"Alla namn får en dag. Fråga på Namnsdagskontoret."],["Hur många veck är det i folien?", "312", ["Sju", "40", "Det beror på vem som viker"], "Ingen har räknat. Det är bara så många de är."],["Vad hade Rikko bjudit på när han kom hem med en gitarr?", "En grind", ["En båt", "En låda", "Auktionsförrättaren"], "Han har skrivit en låt om den. Den är stängd."],["Vad lämnar Sinret i varje låt?", "Plats för tangenten som saknas", ["En gäspning", "Sin rock", "En ursäkt"], "En ton som ingen spelar. Det är han."],["Vad hör du om du lägger örat mot lådan?", "Havet vid Semaphore, i Adelaide", ["Dina egna tankar", "Kungen", "Jazz"], "Vid halv fem ungefär. Vattnet drar sig tillbaka."],["Hur många strängar har Rikkos gitarr?", "Fem", ["Sex", "Fyra", "Inga. Det är en grind"], "Den sjätte sparar han."],
+ ["Vad är fredagsmys?", "Chips och tv på fredagskvällen", ["Bastu för husdjur", "En skatteblankett", "Ett slags stickad tröja"], "Filt är frivilligt men rekommenderas."],
+ ["Vilken rätt har blivit svensk fredagsmat?", "Tacos", ["Surströmming", "Semlor", "Matlåda"], "Det är sant. Med gurka, och ingen kan förklara varför."],
+ ["Vad säljer Systembolaget?", "Vin och sprit", ["Lådor", "Tågbiljetter", "Tuppar"], "På lördagar stänger det på eftermiddagen. På söndagar öppnar det inte."],
+ ["Vad tar man innan det är ens tur?", "En nummerlapp", ["Ett djupt andetag", "En liten tupp", "Ett foto"], "Utan den är man inte där."],
+ ["Vad gör man på en gökotta?", "Går upp i gryningen och lyssnar på fåglarna", ["Äter ägg baklänges", "Målar ett gökur", "Vinkar till tåg"], "Ofta på Kristi himmelsfärdsdag. Tuppen tror att det handlar om honom."],
+ ["Hur många bokstäver kommer efter Z?", "Tre", ["Ingen", "En", "Elva"], "Å, Ä och Ö. De är bokstäver, inte dekorationer."],
+ ["Vad heter Pippi Långstrump på engelska?", "Pippi Longstocking", ["Pippi Box", "Greta", "Cock-a-doodle-doo"], "Hon kan lyfta en häst. Institutet har skrivit till henne om pianona."],
+ ["Vad kom från en svensk ingenjör 1959?", "Trepunktsbältet", ["Folielådan", "Pianot", "Rulltrappan"], "Det är sant. Volvo lät alla använda det gratis. Bra för huvuden."],
+ ["Vilka färger har både svenska flaggan och bandets kostymer?", "Blått och gult", ["Krom och rosa", "Rött och vitt", "Folie och mer folie"], "Ingen planerade det. Det är i alla fall vad de säger."],
+ ["Vad gör man när man ploggar?", "Joggar och plockar skräp", ["Plogar snö i tofflor", "Lagar mat utomhus", "Skriver till kommunen"], "Det är sant, och det började i Sverige."],
+ ["Vad är Icehotel i Jukkasjärvi byggt av?", "Is och snö", ["Folie", "Knäckebröd", "Röd färg"], "Det byggs på nytt varje vinter, eftersom det går sin väg varje vår."],
+ ["Hur långt är Vasaloppet?", "90 kilometer", ["9 kilometer", "900 kilometer", "Till lunch"], "Det är sant. Det finns blåbärssoppa på vägen."],
+ ["Vad sjönk i Stockholm 1628, efter ungefär tjugo minuter?", "Regalskeppet Vasa", ["Ett piano", "Den första lådan", "Finlandsfärjan"], "Det är sant. Det bärgades 1961, och nu köar folk för att se det."],
+ ["Vad är en smörgås, om man tar ordet bit för bit?", "Smör och gås", ["Bröd och fågel", "Bord och låda", "Ingenting alls"], "Ingen vet vart gåsen tog vägen."],
+ ["När tänder man brasor och sjunger för våren?", "På valborg", ["På midsommar", "På lucia", "När tuppen säger till"], "Våren sjungs in, vare sig den har kommit eller inte."],
+ ["Vilken dag äter man godis, enligt gammal vana?", "Lördag", ["Måndag", "Varje dag utom lördag", "Den dag tandläkaren är borta"], "Det är sant. Rådet gavs en gång för tändernas skull."],
+ ["Vad är Janssons frestelse?", "Potatis, ansjovis och grädde", ["En deckare", "En hattaffär", "En av våra filmer"], "Ingen är överens om vem Jansson var."],
+ ["Var börjar resan i Fånga lådorna?", "Stockholm", ["Adelaide", "Borlänge", "Rymden"], "Några har kommit längre än till Adelaide."],
+ ["Vad har Tuppen kökshandduken till?", "Han sover under den", ["Han torkar disken", "Han flaggar med den", "Han säljer den"], "Från klockan åtta på kvällen, om någon stoppar om honom."],
+ ["Vad har alla på huvudet i volontärernas galleri?", "En folielåda", ["En mustasch", "En hatt", "Ett litet moln"], "Alla huvuden passar."],
+ ["Vad kommer Tuppen tillbaka med ibland?", "En frisbee", ["En pinne", "Tidningen", "Rikko"], "Ingen på Institutet hade sett det förut."],
+ ["Hur slutar Institutet ordspråket ”Borta bra, men...”?", "Låda bäst", ["Hemma bäst", "Kaffe bättre", "Tuppen borta"], "Det är ett gammalt ordspråk, nästan."]];
+if(SV)pool.splice(0,pool.length,...poolSV);
+const right=SV?['Rätt. Bär din låda.','Rätt. Tuppen såg det.','Ja. Mycket bra.','Rätt. Var vänlig och sitt kvar.']:['Correct. Bär din låda.','Correct. The rooster saw that.','Yes. Very good.','Correct. Please remain seated.'];
+const wrong=SV?['Fel. Institutet har noterat det.','Nej. Vänd dig inte om.','Det var inte det. De flesta återhämtade sig.','Nej. Vi ber så mycket om ursäkt.']:['Incorrect. The Institute has noted it.','No. Do not turn around.','That was not it. Most of them recovered.','No. We are very sorry.'];
+let qdone=true;
+// New medals wait until the quiz is finished, so they never cover an answer.
+function quizHold(){const on=$('qrun').offsetParent!==null;hold(!qdone&&on);if(!on)quizOff=drop(quizOff);else if(!quizOff)quizOff=layer(()=>{quizOff=null;quizHome();});}
+function quizHome(){qdone=true;$('qrun').hidden=true;$('qhome').hidden=false;quizHold();showBest();scrollTo(0,0);}
+function startTrivia(){
+  qdone=false;$('qhome').hidden=true;const run=$('qrun');run.hidden=false;quizHold();
+  // Questions this phone has not seen come first. When every question has been seen, the round starts again.
+  // pool and poolSV line up by position, so new questions must always be added at the end of both.
+  let seen=store.get('qseen',[]).filter(n=>n<pool.length);
+  let fresh=shuffle(pool.map((_,n)=>n).filter(n=>!seen.includes(n)));
+  if(fresh.length<8){const rest=shuffle(seen.filter(n=>!fresh.includes(n)));fresh=fresh.concat(rest).slice(0,8);seen=[];}
+  const pick8=fresh.slice(0,8);seen=seen.concat(pick8);store.set('qseen',seen);
+  const qs=pick8.map(n=>pool[n]);let i=0,score=0;
+  function show(){
+    const [q,a,w,note]=qs[i],opts=shuffle([a,...w]);
+    run.innerHTML=`<div class="qhead"><span>${L(`Question ${i+1} of 8`,`Fråga ${i+1} av 8`)}</span><span>${L('Score','Poäng')} ${score}</span></div><div class="prog"><i style="width:${i/8*100}%"></i></div><p class="q" id="qq" tabindex="-1">${esc(q)}</p><div class="opts" role="group" aria-labelledby="qq">${opts.map(o=>`<button class="opt" type="button">${esc(o)}</button>`).join('')}</div><p class="fb" id="fb" aria-live="polite"></p><button class="btn" id="qnext" type="button" hidden>${i<7?L('Next question','Nästa fråga'):L('See the result','Se resultatet')}</button>`;
+    run.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{
+      run.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.textContent===a)x.classList.add('ok');});
+      if(b.textContent===a){score++;$('fb').textContent=pick(right);if(window.SPSound)SPSound.play('ding');}else{b.classList.add('no');$('fb').textContent=pick(wrong);if(window.SPSound)SPSound.play('err');}
+      if(note)$('fb').insertAdjacentHTML('beforeend',`<small>${esc(note)}</small>`);
+      $('qnext').hidden=false;$('qnext').focus({preventScroll:true});$('qnext').scrollIntoView({block:'nearest'});
+    }));
+    $('qnext').onclick=()=>{i++;if(i<8)show();else done();};
+    scrollTo(0,0);if(i)$('qq').focus({preventScroll:true});
+  }
+  function done(){
+    qdone=true;quizHold();
+    if(window.SPSound)SPSound.play(score>=4?'win':'sad');
+    const best=store.get('bestquiz',0);if(score>best){store.set('bestquiz',score);if(window.SPScores)SPScores.submit('quiz',score);}if(window.SPLoyal)SPLoyal.mark('quiz',{score});
+    const line=SV?(score===8?'Perfekt. Institutet vill gärna mäta ditt huvud.':score>=6?'Mycket bra. Du får behålla din låda.':score>=3?'Godkänt. Läs sagan igen, sittande.':'Var vänlig och sätt på dig lådan igen.'):(score===8?'Perfect. The Institute would like to measure your head.':score>=6?'Very good. You may keep your box.':score>=3?'Acceptable. Please read the legend again, seated.':'Please put your box back on.');
+    run.innerHTML=`<div class="card result"><p class="kick">${L('Your result','Ditt resultat')}</p><p class="big">${score}/8</p><p>${esc(line)}</p><div class="row" style="justify-content:center"><button class="btn" id="qagain" type="button">${L('Try again','Försök igen')}</button><button class="btn gh" id="qshare" type="button">${L('Share','Dela')}</button></div></div><button class="btn gh" id="qback" type="button">${L('Back to quizzes','Tillbaka till quizen')}</button>`;
+    $('qagain').onclick=startTrivia;$('qback').onclick=quizHome;
+    $('qshare').onclick=e=>share(L(`I scored ${score}/8 in the SP quiz. ${line}`,`Jag fick ${score}/8 på SP-quizet. ${line}`),e.currentTarget,'quiz');$('qagain').focus({preventScroll:true});
+  }
+  show();
+}
+
+/* QUIZ: which one are you */
+const whoQ=[
+ ['It is Saturday morning. You:',['Plan the day carefully, then put on a suit.','Stay in. It is quiet in there.','Walk out. Walk back in. Say nothing.','Do whatever the Institute suggests. Happily.']],
+ ['Pick an instrument:',['Guitar','Keys','A beak','Applause']],
+ ['A stranger asks you for directions. You:',['Explain the way clearly, then recommend a box.','Are wearing a box, so nobody asks.','Peck the map.','Give them your box.']],
+ ['Your ideal box is:',['Tall','Wide','You are the reason for the box','Any box. You are just glad to have one']],
+ ['Pick a colour:',['Blue','Yellow','Chrome, with hot pink','Black and white']],
+ ['At a party you:',['Play one long song very seriously.','Stand near the snacks, feeling it deeply.','Appear in the background of every photo.','Pump your fist once, at exactly the right moment.']]
+];
+const whoR={
+ r:['Rikko Smjorden','Tall box. Blue suit. Guitar. You are sincere, you have a plan, and the plan involves a box. People trust you, mostly because you never wink.'],
+ s:['Sinret Fjorddenson','Wide box. Yellow suit. Keys. You are steady and calm, and you feel things deeply, usually through a synthesiser. It is quiet in there, and you like it.'],
+ t:['Tuppen','Chrome. Hot pink comb. You turn up, you watch, you peck, and you never explain yourself. Nobody invited you. Everybody is glad you came. Probably.'],
+ v:['Volunteer 14','Black and white, and happy with the box. You were given a box, you asked no questions, and you have never been happier. The Institute thanks you for your service.']
+};
+const whoQSV=[["Det är lördag morgon. Du:", ["Planerar dagen noga och tar sedan på dig kostym.", "Stannar inne. Det är tyst där inne.", "Går ut. Går in igen. Säger ingenting.", "Gör det Institutet föreslår. Med glädje."]], ["Välj ett instrument:", ["Gitarr", "Keyboard", "En näbb", "Applåder"]], ["En främling frågar dig om vägen. Du:", ["Förklarar vägen tydligt och rekommenderar sedan en låda.", "Bär låda, så ingen frågar.", "Hackar på kartan.", "Ger bort din låda."]], ["Din drömlåda är:", ["Hög", "Bred", "Du är själva anledningen till lådan", "Vilken låda som helst. Du är bara glad att ha en"]], ["Välj en färg:", ["Blå", "Gul", "Krom, med knallrosa", "Svartvitt"]], ["På en fest. Du:", ["Spelar en lång låt, mycket allvarligt.", "Står nära snacksen och känner det djupt.", "Syns i bakgrunden på varje foto.", "Höjer näven en gång, i exakt rätt ögonblick."]]],whoRSV={"r": ["Rikko Smjorden", "Hög låda. Blå kostym. Gitarr. Du är uppriktig, du har en plan, och planen innehåller en låda. Folk litar på dig, mest för att du aldrig blinkar."], "s": ["Sinret Fjorddenson", "Bred låda. Gul kostym. Keyboard. Du är stadig och lugn, och du känner saker djupt, oftast genom en synt. Det är tyst där inne, och du trivs med det."], "t": ["Tuppen", "Krom. Knallrosa kam. Du dyker upp, du tittar, du hackar, och du förklarar dig aldrig. Ingen bjöd in dig. Alla är glada att du kom. Förmodligen."], "v": ["Volontär 14", "Svartvit och nöjd med lådan. Du fick en låda, du ställde inga frågor, och du har aldrig varit lyckligare. Institutet tackar dig för dina tjänster."]};
+if(SV){whoQ.splice(0,whoQ.length,...whoQSV);Object.assign(whoR,whoRSV);}
+const boxSvg=(tall,col,suit)=>`<svg class="face" viewBox="0 0 120 120" aria-hidden="true"><rect x="${tall?36:22}" y="${tall?4:20}" width="${tall?48:76}" height="${tall?62:46}" rx="5" fill="${col}"/><path d="M${tall?42:30} ${tall?22:34}l${tall?34:58} 6" stroke="#888" stroke-width="2"/><rect x="30" y="${tall?66:66}" width="60" height="50" rx="10" fill="${suit}"/></svg>`;
+function startWho(){
+  qdone=false;$('qhome').hidden=true;const run=$('qrun');run.hidden=false;quizHold();
+  let i=0;const tally={r:0,s:0,t:0,v:0},keys=['r','s','t','v'];
+  function show(){
+    const [q,opts]=whoQ[i],order=shuffle([0,1,2,3]);
+    run.innerHTML=`<div class="qhead"><span>${L(`Question ${i+1} of ${whoQ.length}`,`Fråga ${i+1} av ${whoQ.length}`)}</span><span>${L('Personality test','Personlighetstest')}</span></div><div class="prog"><i style="width:${i/whoQ.length*100}%"></i></div><p class="q" id="qq" tabindex="-1">${esc(q)}</p><div class="opts" role="group" aria-labelledby="qq">${order.map(k=>`<button class="opt" type="button" data-k="${keys[k]}">${esc(opts[k])}</button>`).join('')}</div>`;
+    run.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{tally[b.dataset.k]++;i++;if(i<whoQ.length)show();else done();}));
+    scrollTo(0,0);if(i)$('qq').focus({preventScroll:true});
+  }
+  function done(){
+    qdone=true;quizHold();
+    const max=Math.max(...Object.values(tally)),top=shuffle(keys.filter(k=>tally[k]===max))[0];
+    const [name,text]=whoR[top];
+    const face=top==='r'?`<img class="pic" src="img/rikko.jpg" alt="${L('Rikko Smjorden in his blue suit and tall foil box','Rikko Smjorden i blå kostym och hög folielåda')}">`:top==='s'?`<img class="pic" src="img/sinret.jpg" alt="${L('Sinret Fjorddenson in his yellow suit and wide foil box','Sinret Fjorddenson i gul kostym och bred folielåda')}">`:top==='t'?'<img class="face" src="img/rooster.png" alt="">':boxSvg(false,'#e9e9ee','#222');
+    run.innerHTML=`<div class="who ${top}">${face}<p class="kick" style="color:inherit;opacity:.8">${L('You are','Du är')}</p><h2>${esc(name)}</h2><p>${esc(text)}</p></div><div class="row" style="justify-content:center;margin-bottom:12px"><button class="btn" id="wagain" type="button">${L('Take it again','Gör det igen')}</button><button class="btn gh" id="wshare" type="button">${L('Share','Dela')}</button></div><button class="btn gh" id="wback" type="button">${L('Back to quizzes','Tillbaka till quizen')}</button>`;
+    $('wagain').onclick=startWho;$('wback').onclick=quizHome;
+    $('wshare').onclick=e=>share(L(`I am ${name}. Who in SP are you?`,`Jag är ${name}. Vem i SP är du?`),e.currentTarget,'who');$('wagain').focus({preventScroll:true});
+  }
+  show();
+}
+
+/* News */
+let news=null,shown=0;
+// One odd item does not hide the others, and an empty paper counts as late.
+const paper=r=>{if(!r.ok)throw 0;return r.json().then(j=>{const l=(Array.isArray(j)?j:[]).filter(n=>n&&/^\d{4}-\d{2}-\d{2}$/.test(n.date)&&n.title&&n.text).sort((a,b)=>b.date.localeCompare(a.date));if(!l.length)throw 0;return l;});};
+const fmt=d=>{const t=new Date(d+'T12:00:00');return isNaN(t)?d:t.toLocaleDateString(SV?'sv-SE':'en-AU',{day:'numeric',month:'short',year:'numeric'});};
+function renderNews(n){
+  const html=news.slice(shown,shown+n).map(c=>`<article class="clip"><time datetime="${esc(c.date)}">${esc(fmt(c.date))}</time><h3>${esc(SV&&c.title_sv?c.title_sv:c.title)}</h3><p>${esc(SV&&c.text_sv?c.text_sv:c.text)}</p></article>`).join('');
+  if(shown===0)$('clips').innerHTML=html;else $('clips').insertAdjacentHTML('beforeend',html);
+  shown+=n;$('older').hidden=shown>=news.length;
+}
+function loadNews(){
+  if(news){seenNews();return;}
+  fetch('../news.json',{cache:'no-cache'}).then(paper).then(j=>{news=j;shown=0;renderNews(8);seenNews();})
+  .catch(()=>{$('clips').innerHTML=`<p>${L('The news is late. The rooster has it. Try again when you have the internet.','Nyheterna är sena. Tuppen har dem. Försök igen när du har internet.')}</p>`;});
+}
+$('older').addEventListener('click',()=>renderNews(8));
+// A small dot on the News tab when there is something this visitor has not read.
+function seenNews(){$('ndot').hidden=true;if(news&&news[0])store.set('newsseen',news[0].date);}
+addEventListener('load',()=>setTimeout(()=>{if(news)return;fetch('../news.json').then(paper).then(j=>{const top=j[0].date,seen=store.get('newsseen','');if(!seen)store.set('newsseen',top);else if(top>seen&&!news)$('ndot').hidden=false;}).catch(()=>{});},1500));
+
+/* Watch: restored masters */
+const tracks=[['mind-blast','Mind Blast','3:37'],['odyssen','Odyssén','4:41'],['tonal-dump','Tonal Dump','5:17'],['midnight-light','The Midnight Light','2:56'],['i-dont-wanna',"I Don't Wanna Sing This Song",'3:23'],['please-touch','Please Touch My','1:53']];
+part('deck',()=>SPRadio.deck($('deck'),{sv:SV,base:'../media/',img:'img/rooster.png'}));
+part('songs',()=>SPRadio.songs($('tracks'),tracks,{sv:SV,base:'../media/',img:'img/rooster.png'}),$('tracks'));
+part('notes',()=>SPBand.notes($('tracks'),tracks.map(x=>x[0]),{sv:SV}));
+
+/* Nothing moves in the cards that are off the screen. It saves the battery, and nobody was looking. */
+if('IntersectionObserver' in window){const away=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('still',!e.isIntersecting)),{rootMargin:'100px 0px'});document.querySelectorAll('main .card,#pet,#almanac,#deck').forEach(e=>away.observe(e));}
+
+/* Links straight to one thing: app/?go=round, band, files, practice, tuppen, almanac, radio, box, selfie, catch, shell, quiz, who, news. Used by shared results and by the icon's shortcuts. */
+{const u=new URLSearchParams(location.search),g=u.get('go');
+ if(g){u.delete('go');u.delete('song');const r=u.toString();history.replaceState(null,'',location.pathname+(r?'?'+r:'')+location.hash);
+  const to={round:toRound,band:()=>goTo($('bandtalk')),files:()=>goTo($('bandfiles')),practice:toPractice,tuppen:()=>goTo($('pet')),almanac:()=>scrollTo(0,0),radio:()=>goTo($('radiocard'),'center'),box:()=>goTo($('volcard')),selfie:()=>{$('volcard').classList.add('glow');goTo($('volcard'));},catch:()=>{tab('play');game('catch');},shell:()=>{tab('play');game('shell');},quiz:()=>tab('quiz'),who:()=>tab('quiz'),news:()=>tab('news')}[g];
+  if(to)setTimeout(to,80);}}
+
+/* Offline */
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+})();
+</script>
+</body>
+</html>
