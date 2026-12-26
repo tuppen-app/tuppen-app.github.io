@@ -5,7 +5,7 @@ android {
   defaultConfig {
     // The package name can never be changed once the app is on Google Play. Raise versionCode for every upload.
     applicationId 'io.github.tuppen_app'
-    minSdk 23
+    minSdk 24
     targetSdk 36
     versionCode 1
     versionName '1.0'
