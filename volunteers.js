@@ -467,7 +467,7 @@
         foot.textContent = ''; const before = wall.querySelector('[data-staff]');
         const not = hidden(); count();
         a.forEach((x, i) => {
-          const s = pic(x.img), own = x.id === me, c = land(x.c, sv); if (!s || not.includes(x.id)) return; const li = card(s, t.vol(x.n) + (own ? ` (${t.you})` : ''), c, t.alt(x.n, c), i); wall.insertBefore(li, before);
+          const s = pic(x.img), own = x.id === me, c = land(x.c, sv); if (!s || not.includes(x.id) || ['6681'].includes(String(x.n))) return; const li = card(s, t.vol(x.n) + (own ? ` (${t.you})` : ''), c, t.alt(x.n, c), i); wall.insertBefore(li, before);
           if (!own) { const b = btn('spv-op', t.opt, () => complain(t, db, x, b, () => { li.remove(); count(); })); b.setAttribute('aria-label', t.optOf(x.n)); li.append(b); }
         });
         if (a.length) last = a[a.length - 1].at; else if (!more) foot.append(el('p', 'spv-f', t.none));

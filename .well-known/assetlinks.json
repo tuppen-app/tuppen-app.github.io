@@ -1,0 +1,14 @@
+[
+ {
+  "relation": [
+   "delegate_permission/common.handle_all_urls"
+  ],
+  "target": {
+   "namespace": "android_app",
+   "package_name": "io.github.tuppen_app",
+   "sha256_cert_fingerprints": [
+    "85:E8:2D:F9:25:93:99:51:D3:17:E7:A8:33:A9:E5:55:F8:0E:40:A7:4A:DB:4C:1B:49:FE:BE:D3:20:CC:41:46"
+   ]
+  }
+ }
+]
