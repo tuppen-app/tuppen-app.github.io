@@ -12,8 +12,6 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
-      - name: Newest version of the helper library
-        run: curl -s https://dl.google.com/android/maven2/com/google/androidbrowserhelper/group-index.xml
       - name: A key for this test copy alone
         run: |
           echo "TEST_KEY=$RUNNER_TEMP/test.jks" >> "$GITHUB_ENV"
@@ -22,16 +20,13 @@ jobs:
         run: |
           mkdir "$RUNNER_TEMP/w" && (cd "$RUNNER_TEMP/w" && touch settings.gradle && gradle wrapper --gradle-version 8.14.3 -q)
           cp -r "$RUNNER_TEMP"/w/gradlew "$RUNNER_TEMP"/w/gradle .
-          for v in 2.8.0 2.7.4 2.6.2; do ./gradlew -q -Phelper=$v checkTrialAarMetadata && echo "HELPER $v" && break; done
-          ./gradlew -q -Phelper=$v lintRelease assembleTrial bundleRelease
+          ./gradlew -q lintRelease assembleTrial bundleRelease
       - name: What came out
         run: |
           B=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
           "$B"/apksigner verify --print-certs app/build/outputs/apk/trial/app-trial.apk | grep SHA-256
           "$B"/aapt2 dump badging app/build/outputs/apk/trial/app-trial.apk | head -30
           "$B"/aapt2 dump permissions app/build/outputs/apk/trial/app-trial.apk
-          echo "Parts that the library has:"; A=$(find ~/.gradle/caches -name 'androidbrowserhelper-*.aar' | sort | tail -1); unzip -p "$A" classes.jar > "$RUNNER_TEMP/c.jar"; unzip -l "$RUNNER_TEMP/c.jar" | grep -E '(Activity|Service|Provider|Receiver)\.class' | awk '{print $4}'
-          mkdir "$RUNNER_TEMP/k" && (cd "$RUNNER_TEMP/k" && unzip -q ../c.jar && for f in $(find . -name '*.class'); do javap -p -c "$f" 2>/dev/null | grep -B14 setComponentEnabledSetting | grep -E 'class |Component' ; done)
           ls -l app/build/outputs/apk/trial app/build/outputs/bundle/release
       - uses: actions/upload-artifact@v4
         with:
