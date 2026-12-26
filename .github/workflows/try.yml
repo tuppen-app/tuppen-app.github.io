@@ -1,0 +1,37 @@
+name: Try
+# Opens a finished copy of the app on a simulated phone, and puts the copy and the pictures on the branch "builds".
+on:
+  push:
+    branches: [try]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  try:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Which build
+        run: echo "RUN=$(cat run.txt)" >> "$GITHUB_ENV"
+      - uses: actions/download-artifact@v4
+        with: { name: tuppen, path: out, run-id: '${{ env.RUN }}', github-token: '${{ github.token }}' }
+      - name: Hand over the copy
+        run: |
+          mkdir res && find out -type f -exec cp {} res/ \; && ls -l res
+      - name: Phone
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
+          export PATH=$PATH:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools
+          I="system-images;android-35;google_apis;x86_64"
+          timeout 400 sdkmanager --install emulator platform-tools "$I" < /dev/null | grep -v '%' | tail -5
+          echo no | avdmanager create avd -n t -k "$I" -d pixel_6
+          nohup emulator -avd t -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot > emu.log 2>&1 &
+          timeout 300 adb wait-for-device shell 'while [ -z "$(getprop sys.boot_completed)" ]; do sleep 2; done'
+          bash try.sh || true
+      - name: Keep it
+        if: always()
+        run: |
+          cd res && git init -q -b builds . && git config user.name Tuppen && git config user.email tuppen-app@users.noreply.github.com
+          git add -A && git commit -qm "Test copy and pictures" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" builds
