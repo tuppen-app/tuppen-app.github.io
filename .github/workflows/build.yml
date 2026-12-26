@@ -1,0 +1,41 @@
+name: Build
+on:
+  push:
+    branches: [android]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - name: Newest version of the helper library
+        run: curl -s https://dl.google.com/android/maven2/com/google/androidbrowserhelper/group-index.xml
+      - name: A key for this test copy alone
+        run: |
+          echo "TEST_KEY=$RUNNER_TEMP/test.jks" >> "$GITHUB_ENV"
+          keytool -genkeypair -keystore "$RUNNER_TEMP/test.jks" -storepass test-only -keypass test-only -alias test -keyalg RSA -keysize 2048 -validity 365 -dname "CN=Tuppen test"
+      - name: Build
+        run: |
+          gradle --version | head -5
+          gradle wrapper --gradle-version 8.14.3 -q
+          ./gradlew --no-daemon -q lintRelease assembleTrial bundleRelease
+      - name: What came out
+        run: |
+          B=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$B"/apksigner verify --print-certs app/build/outputs/apk/trial/app-trial.apk | grep SHA-256
+          "$B"/aapt2 dump badging app/build/outputs/apk/trial/app-trial.apk | head -30
+          "$B"/aapt2 dump permissions app/build/outputs/apk/trial/app-trial.apk
+          ls -l app/build/outputs/apk/trial app/build/outputs/bundle/release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tuppen
+          path: |
+            app/build/outputs/apk/trial/app-trial.apk
+            app/build/outputs/bundle/release/app-release.aab
+            app/build/reports/lint-results-release.txt
+            app/build/reports/lint-results-release.html
+          retention-days: 30

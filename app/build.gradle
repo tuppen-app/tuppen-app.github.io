@@ -1,0 +1,22 @@
+plugins { id 'com.android.application' }
+android {
+  namespace 'io.github.tuppen_app'
+  compileSdk 36
+  defaultConfig {
+    // The package name can never be changed once the app is on Google Play. Raise versionCode for every upload.
+    applicationId 'io.github.tuppen_app'
+    minSdk 23
+    targetSdk 36
+    versionCode 1
+    versionName '1.0'
+  }
+  // No key is kept here. For a test copy the build machine makes a key, uses it once and throws it away. The bundle for Google is left unsigned.
+  signingConfigs { test { storeFile file(System.getenv('TEST_KEY') ?: 'none'); storePassword 'test-only'; keyAlias 'test'; keyPassword 'test-only' } }
+  buildTypes {
+    release { minifyEnabled true; shrinkResources true; proguardFiles getDefaultProguardFile('proguard-android-optimize.txt') }
+    trial { initWith release; signingConfig signingConfigs.test; matchingFallbacks = ['release'] }
+  }
+  lint { abortOnError true; checkReleaseBuilds true }
+  bundle { language { enableSplit = false } }
+}
+dependencies { implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.6.2' }

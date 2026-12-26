@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name" translatable="false">Tuppen</string>
+  <string name="start" translatable="false">https://tuppen-app.github.io/app/</string>
+  <string name="asset_statements" translatable="false">[{\"relation\":[\"delegate_permission/common.handle_all_urls\"],\"target\":{\"namespace\":\"web\",\"site\":\"https://tuppen-app.github.io\"}}]</string>
+</resources>
