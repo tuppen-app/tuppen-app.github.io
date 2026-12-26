@@ -1,10 +1,10 @@
 plugins { id 'com.android.application' }
 android {
-  namespace 'io.github.tuppen_app'
+  namespace 'app.tuppen.rooster'
   compileSdk 36
   defaultConfig {
     // The package name can never be changed once the app is on Google Play. Raise versionCode for every upload.
-    applicationId 'io.github.tuppen_app'
+    applicationId 'app.tuppen.rooster'
     minSdk 24
     targetSdk 36
     versionCode 1
