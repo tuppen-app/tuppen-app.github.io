@@ -30,6 +30,8 @@ jobs:
           "$B"/apksigner verify --print-certs app/build/outputs/apk/trial/app-trial.apk | grep SHA-256
           "$B"/aapt2 dump badging app/build/outputs/apk/trial/app-trial.apk | head -30
           "$B"/aapt2 dump permissions app/build/outputs/apk/trial/app-trial.apk
+          echo "Parts that the library has:"; A=$(find ~/.gradle/caches -name 'androidbrowserhelper-*.aar' | sort | tail -1); unzip -p "$A" classes.jar > "$RUNNER_TEMP/c.jar"; unzip -l "$RUNNER_TEMP/c.jar" | grep -E '(Activity|Service|Provider|Receiver)\.class' | awk '{print $4}'
+          mkdir "$RUNNER_TEMP/k" && (cd "$RUNNER_TEMP/k" && unzip -q ../c.jar && for f in $(find . -name '*.class'); do javap -p -c "$f" 2>/dev/null | grep -B14 setComponentEnabledSetting | grep -E 'class |Component' ; done)
           ls -l app/build/outputs/apk/trial app/build/outputs/bundle/release
       - uses: actions/upload-artifact@v4
         with:

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
   <uses-feature android:name="android.hardware.camera" android:required="false" />
-  <application android:label="@string/app_name" android:icon="@mipmap/ic_launcher" android:theme="@style/Theme.Tuppen" android:allowBackup="false" android:supportsRtl="false">
+  <application android:label="@string/app_name" android:icon="@mipmap/ic_launcher" android:theme="@style/Theme.Tuppen" android:allowBackup="false" android:supportsRtl="false" android:manageSpaceActivity="com.google.androidbrowserhelper.trusted.ManageDataLauncherActivity">
     <!-- Tells Android that the address and the app belong together. The other half is /.well-known/assetlinks.json at the address. -->
     <meta-data android:name="asset_statements" android:resource="@string/asset_statements" />
     <activity android:name="com.google.androidbrowserhelper.trusted.LauncherActivity" android:exported="true" android:launchMode="singleTask" android:label="@string/app_name">
@@ -19,6 +19,23 @@
       <intent-filter>
         <action android:name="android.intent.action.MAIN" />
         <category android:name="android.intent.category.LAUNCHER" />
+      </intent-filter>
+      <!-- A link to the app opens in the app. -->
+      <intent-filter android:autoVerify="true">
+        <action android:name="android.intent.action.VIEW" />
+        <category android:name="android.intent.category.DEFAULT" />
+        <category android:name="android.intent.category.BROWSABLE" />
+        <data android:scheme="https" android:host="tuppen-app.github.io" android:pathPrefix="/app" />
+      </intent-filter>
+    </activity>
+    <!-- Parts of the helper library. It stops at the start if one that it looks for is missing. -->
+    <activity android:name="com.google.androidbrowserhelper.trusted.FocusActivity" android:exported="false" />
+    <activity android:name="com.google.androidbrowserhelper.trusted.WebViewFallbackActivity" android:exported="false" android:configChanges="orientation|screenSize" />
+    <activity android:name="com.google.androidbrowserhelper.trusted.ManageDataLauncherActivity" android:exported="false" android:excludeFromRecents="true">
+      <meta-data android:name="android.support.customtabs.trusted.MANAGE_SPACE_URL" android:value="@string/start" />
+      <intent-filter>
+        <action android:name="android.intent.action.APPLICATION_PREFERENCES" />
+        <category android:name="android.intent.category.DEFAULT" />
       </intent-filter>
     </activity>
     <provider android:name="androidx.core.content.FileProvider" android:authorities="io.github.tuppen_app.files" android:exported="false" android:grantUriPermissions="true">
