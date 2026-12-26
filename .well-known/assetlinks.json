@@ -5,9 +5,9 @@
   ],
   "target": {
    "namespace": "android_app",
-   "package_name": "io.github.tuppen_app",
+   "package_name": "app.tuppen.rooster",
    "sha256_cert_fingerprints": [
-    "DB:D1:DD:15:3F:E1:57:46:70:CD:DF:25:B1:85:3A:D7:18:15:52:9B:BE:CF:A3:FD:FF:9B:C9:6D:C1:79:F7:16"
+    "53:22:29:D2:EE:3A:A3:2E:C1:26:32:0B:03:C8:DC:FE:9C:C2:96:8B:F9:77:01:6D:88:16:23:05:D0:5D:73:E9"
    ]
   }
  }
