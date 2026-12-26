@@ -26,8 +26,9 @@ jobs:
           export PATH=$PATH:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools
           I="system-images;android-35;google_apis;x86_64"
           timeout 400 sdkmanager --install emulator platform-tools "$I" < /dev/null | grep -v '%' | tail -5
+          export ANDROID_AVD_HOME=$RUNNER_TEMP/avd; mkdir -p "$ANDROID_AVD_HOME"
           echo no | avdmanager create avd -n t -k "$I" -d pixel_6
-          sed -i '/disk.dataPartition.size/d' ~/.android/avd/t.avd/config.ini; echo 'disk.dataPartition.size=3G' >> ~/.android/avd/t.avd/config.ini
+          sed -i '/disk.dataPartition.size/d' $ANDROID_AVD_HOME/t.avd/config.ini; echo 'disk.dataPartition.size=3G' >> $ANDROID_AVD_HOME/t.avd/config.ini
           df -h / /mnt "$HOME" | cat; ls -l /dev/kvm; emulator -accel-check || true
           nohup emulator -avd t -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot > emu.log 2>&1 &
           timeout 240 adb wait-for-device shell 'while [ -z "$(getprop sys.boot_completed)" ]; do sleep 2; done' || { cat emu.log; cp emu.log res/; exit 1; }
