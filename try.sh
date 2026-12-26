@@ -1,4 +1,4 @@
-P=io.github.tuppen_app; S="adb shell"; shot() { adb exec-out screencap -p > res/$1.png; }
+P=app.tuppen.rooster; S="adb shell"; shot() { adb exec-out screencap -p > res/$1.png; }
 # The page must not count this visit or touch the scoreboards and the gallery.
 echo 'chrome --disable-fre --no-first-run --no-default-browser-check --host-resolver-rules="MAP silverpenis.goatcounter.com 127.0.0.1,MAP firestore.googleapis.com 127.0.0.1,MAP identitytoolkit.googleapis.com 127.0.0.1,MAP securetoken.googleapis.com 127.0.0.1"' > cl
 adb push cl /data/local/tmp/chrome-command-line; $S chmod 644 /data/local/tmp/chrome-command-line; $S am set-debug-app --persistent com.android.chrome
